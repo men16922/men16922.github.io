@@ -1,8 +1,15 @@
 # Progress Log
 
-Last Updated: 2026-11-26
+Last Updated: 2026-11-29
 
 This file maintains only recent incremental summaries (newest 3-5 items, ≤120 lines). Older entries are archived to `docs/archive/progress-YYYY-MM.md` via `/tidy-docs`.
+
+## 2026-11-29 — AWS Certified Data Engineer - Associate certification deployed
+- Status: Done; commit `bf3d582` pushed to `origin/master` and deployed via GitHub Actions `Build and Deploy` (Run `46262282379`, `success`, 49s).
+- Changed: Added `AWS Certified Data Engineer - Associate` (`2026`) card at the top of the AWS group in EN/KO `src/portfolioData/portfolio.en.js` and `src/portfolioData/portfolio.ko.js`, linked to the Credly public badge URL (`2aad02b9-5da7-420f-9452-689e24be085c`) and local badge asset `src/assets/images/AWS-DEA.png`.
+- Verified: `npx prettier --write` on touched JS files; `make check` (`PASS src/App.test.js`, 1/1); `make smoke-local` (`Compiled successfully.`); `git diff --check` clean; GitHub Actions `Build and Deploy` Run `46262282379` (`success`, 49s).
+- Blockers: None (untracked raw PDF `src/assets/images/1790755769346.pdf` remains intentionally excluded from git).
+- Next: Seed `[auto]` items into `docs/NEXT_PLAN.md` via `/overnight-seed` before unattended runs; optionally update stale `harness_root` pin (`0.7.0` → `2.2.0`) in `.claude/harness-config.json`.
 
 ## 2026-11-26 — Google Cloud Special Recognition award & Flower Labs featured card deployed
 - Status: Done; commit `9714700` pushed to `origin/master` and deployed via GitHub Actions `Build and Deploy` (Run `45800869528`, `success`).
