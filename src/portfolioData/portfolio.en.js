@@ -601,6 +601,18 @@ const achievementSection = {
       ]
     },
     {
+      title: "AWS Certified Data Engineer - Associate",
+      subtitle: "Verified by AWS in 2026",
+      image: require("../assets/images/AWS-DEA.png"),
+      imageAlt: "AWS Certified Data Engineer Associate badge",
+      footerLink: [
+        {
+          name: "Certification",
+          url: "https://www.credly.com/badges/2aad02b9-5da7-420f-9452-689e24be085c/public_url"
+        }
+      ]
+    },
+    {
       title: "AWS Certified Cloud Practitioner",
       subtitle: "Verified by AWS in 2026",
       image: require("../assets/images/CLF.png"),

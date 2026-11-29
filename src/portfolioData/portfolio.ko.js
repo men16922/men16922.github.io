@@ -594,6 +594,18 @@ const achievementSection = {
       ]
     },
     {
+      title: "AWS Certified Data Engineer - Associate",
+      subtitle: "AWS에서 2026년 인증",
+      image: require("../assets/images/AWS-DEA.png"),
+      imageAlt: "AWS Certified Data Engineer Associate badge",
+      footerLink: [
+        {
+          name: "자격증",
+          url: "https://www.credly.com/badges/2aad02b9-5da7-420f-9452-689e24be085c/public_url"
+        }
+      ]
+    },
+    {
       title: "AWS Certified Cloud Practitioner",
       subtitle: "AWS에서 2026년 인증",
       image: require("../assets/images/CLF.png"),
