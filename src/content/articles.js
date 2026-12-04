@@ -107,13 +107,13 @@ export const articles = [
     platform: "portfolio",
     lang: "en",
     slug: "reanimator",
-    title:
-      "I Rebuilt a 1995 DOS Game in WebGL2—So Why Did It Break on Tick 59?",
+    title: "Building REANIMATOR: Analyzing and Reimagining a DOS Game",
     excerpt:
-      "Reverse-engineering ABUSE.EXE past DOS/4GW, locking 11 motion fields at zero tolerance after a blind holdout failure, and scaling a clean-room 3D metroidvania with Kiro for Kiroween 2026.",
+      "A Kiroween 2026 development story about analyzing the movement rules of the 1996 DOS game Abuse and building a new 3D browser game with Kiro.",
     category: "Game Engineering · AI Agents",
-    readTime: "10 min read",
+    readTime: "5 min read",
     date: "2026-11-22",
+    updated: "2026-12-04",
     url: "/articles/reanimator",
     source: "/posts/reanimator/en.md"
   },
