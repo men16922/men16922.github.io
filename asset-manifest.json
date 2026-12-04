@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.0b42dcf1.css",
-    "main.js": "/static/js/main.db70444e.js",
+    "main.js": "/static/js/main.b018e592.js",
     "static/css/64.1631bd5b.chunk.css": "/static/css/64.1631bd5b.chunk.css",
     "static/js/64.56dc6704.chunk.js": "/static/js/64.56dc6704.chunk.js",
     "static/css/769.fafd3974.chunk.css": "/static/css/769.fafd3974.chunk.css",
@@ -40,7 +40,7 @@
     "static/media/ai-practitioner.png": "/static/media/ai-practitioner.9ce34c95ad7a16154905.png",
     "index.html": "/index.html",
     "main.0b42dcf1.css.map": "/static/css/main.0b42dcf1.css.map",
-    "main.db70444e.js.map": "/static/js/main.db70444e.js.map",
+    "main.b018e592.js.map": "/static/js/main.b018e592.js.map",
     "64.1631bd5b.chunk.css.map": "/static/css/64.1631bd5b.chunk.css.map",
     "64.56dc6704.chunk.js.map": "/static/js/64.56dc6704.chunk.js.map",
     "769.fafd3974.chunk.css.map": "/static/css/769.fafd3974.chunk.css.map",
@@ -48,6 +48,6 @@
   },
   "entrypoints": [
     "static/css/main.0b42dcf1.css",
-    "static/js/main.db70444e.js"
+    "static/js/main.b018e592.js"
   ]
 }
