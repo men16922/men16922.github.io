@@ -121,13 +121,13 @@ export const articles = [
     platform: "portfolio",
     lang: "ko",
     slug: "reanimator",
-    title:
-      "1995년 DOS 게임을 브라우저에서 되살렸는데, 왜 59번째 틱에서 무너졌을까",
+    title: "REANIMATOR 개발기: DOS 게임의 분석과 재해석",
     excerpt:
-      "ABUSE.EXE 바이너리 역공학부터 11개 필드 0-오차 물리 계약, 그리고 Kiro 스펙·훅·병렬 워크트리 서브에이전트로 Kiroween 2026 출품작 REANIMATOR를 구축한 기록.",
+      "1996년 DOS 게임 Abuse의 이동 규칙을 분석하고, Kiro와 함께 새로운 3D 브라우저 게임을 개발한 Kiroween 2026 제작기입니다.",
     category: "게임 엔지니어링 · AI 에이전트",
-    readTime: "10분",
+    readTime: "5분",
     date: "2026-11-22",
+    updated: "2026-12-04",
     url: "/kr/articles/reanimator",
     source: "/posts/reanimator/ko.md"
   },

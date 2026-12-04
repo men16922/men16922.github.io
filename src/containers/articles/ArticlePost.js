@@ -58,7 +58,21 @@ export default function ArticlePost() {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.text();
       })
-      .then(md => alive && setHtml(marked.parse(md)))
+      .then(md => {
+        if (!alive) return;
+        const markdownUrl = new URL(post.source, window.location.origin);
+        setHtml(
+          marked.parse(md, {
+            walkTokens(token) {
+              // Resolve Markdown-relative images against the post file, not
+              // the article route. Existing root-relative paths still work.
+              if (token.type === "image" && /^\.\.?\//.test(token.href)) {
+                token.href = new URL(token.href, markdownUrl).href;
+              }
+            }
+          })
+        );
+      })
       .catch(() => alive && setFailed(true));
     window.scrollTo(0, 0);
     return () => {
