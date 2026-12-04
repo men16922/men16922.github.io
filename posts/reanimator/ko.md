@@ -2,9 +2,11 @@
 
 _Kiroween 2026(Resurrection 부문) 출품작 **REANIMATOR** 개발기_
 
-**라이브 플레이:** https://dlr55kf9v2hn7.cloudfront.net · **Devpost:** https://devpost.com/software/reanimator
+**[라이브 플레이](https://dlr55kf9v2hn7.cloudfront.net)** · **[Devpost](https://devpost.com/software/reanimator)**
 
-<iframe title="REANIMATOR 게임플레이 트레일러 (1분 12초)" src="https://www.youtube-nocookie.com/embed/TvyT1M4yLzY" width="760" height="428" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;margin:24px 0 8px" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+[![REANIMATOR 게임 타이틀 화면 — 클릭하여 트레일러 시청](https://men16922.github.io/posts/reanimator/img/cover.png)](https://www.youtube.com/watch?v=TvyT1M4yLzY)
+
+**[▶ REANIMATOR 게임플레이 트레일러 보기 (1분 12초)](https://www.youtube.com/watch?v=TvyT1M4yLzY)**
 
 _제출 당시 영상입니다. 영상에서 언급하는 원작과의 일치 검증은 본문에 소개한 Physics Lab의 이동 규칙에 한정됩니다._
 
@@ -32,7 +34,7 @@ _제출 당시 영상입니다. 영상에서 언급하는 원작과의 일치 �
 
 개발 중에 쓰던 테스트는 다 통과했지만, 미리 빼두고 열어보지 않았던 새 테스트(벽에 닿은 채 떨어지면서 옆으로 움직이는 상황)에서 처음 불일치가 나왔습니다. 원작 코드를 다시 확인해 공중 벽 충돌과 낙하 규칙을 고친 뒤에야, 처음 보는 테스트까지 모든 값이 100% 일치했습니다.
 
-![Physics Lab — 원작 실행 기록과 복원 코드의 비교 화면](./img/lab-current.png)
+![Physics Lab — 원작 실행 기록과 복원 코드의 비교 화면](https://men16922.github.io/posts/reanimator/img/lab-current.png)
 
 말로만 "똑같다"고 하면 확인하기 어렵기 때문에, 이 비교 화면을 게임 안의 **Physics Lab**(`Extras > Physics lab`)으로 넣었습니다. 원작 기록과 복원 코드가 나란히 움직이는 걸 볼 수 있고, **`Demo mutation`**을 켜서 벽 위치만 살짝 바꿔도 바로 결과가 어긋나는 모습을 직접 확인할 수 있습니다.
 
@@ -54,14 +56,14 @@ AI에게 새 기능을 맡기다 보면, 테스트를 통과시키려고 이미 
 
 앞에서 설명한 물리 복원은 **Physics Lab**에 독립적으로 담아 두었고, 실제 플레이하는 **3D 게임 본편**은 그 조작감을 참고해 새로 만든 60Hz 액션 게임입니다. 레벨, 적, 보스, 그래픽, 사운드까지 원작 파일은 하나도 들어가지 않습니다.
 
-![REANIMATOR 냉동 시설의 전투 화면](./img/stage1.png)
+![REANIMATOR 냉동 시설의 전투 화면](https://men16922.github.io/posts/reanimator/img/stage1.png)
 
 - **3개 스테이지와 탈출 미션:** 냉동 시설(반응로를 파괴한 뒤 90초 안에 탈출해야 하며 3가지 엔딩이 있습니다), 용광로 라인, 반응로 첨탑으로 이어집니다.
 - **탐험과 성장:** 공중 2단 점프, 슬라이드, 대시, 근접 반격, 6가지 무기를 얻으며 처음엔 못 가던 구역을 열어 나가는 방식입니다.
 - **실시간으로 만드는 사운드:** 음악 파일 없이 브라우저가 Web Audio로 구역 분위기에 맞는 배경음악과 효과음을 실시간으로 합성합니다.
 - **버튼 하나로 레트로 화면 전환 (`V` 키):** 게임 도중 `V` 키를 누르면 화려한 3D 화면이 320×200 해상도의 **Classic View**로 바로 바뀝니다.
 
-![Classic View를 적용한 REANIMATOR](./img/classic.png)
+![Classic View를 적용한 REANIMATOR](https://men16922.github.io/posts/reanimator/img/classic.png)
 
 ---
 
@@ -69,14 +71,11 @@ AI에게 새 기능을 맡기다 보면, 테스트를 통과시키려고 이미 
 
 PC 브라우저에서 설치 없이 바로 실행됩니다(`A`/`D` 이동, `W`/`Space` 점프, 마우스 조준·사격, `V` Classic View 전환). 게임을 한 판 즐겨 보신 뒤, 메뉴의 **`Extras` → `Physics lab`**에서 **`Demo mutation`**도 한 번 켜 보시길 권합니다.
 
-<p><a href="https://dlr55kf9v2hn7.cloudfront.net" style="display:inline-block;max-width:100%;padding:12px 20px;border:2px solid currentColor;border-radius:8px;font-weight:700">▶ REANIMATOR 브라우저에서 플레이하기</a></p>
+**[▶ REANIMATOR 브라우저에서 플레이하기](https://dlr55kf9v2hn7.cloudfront.net)**
 
-<details>
-<summary><b>기술 부록: 검증 범위, 소스 링크 및 아직 남은 숙제</b></summary>
+## 기술 부록: 검증 범위, 소스 링크 및 아직 남은 숙제
 
 - **검증 범위:** 원작 DOS 셰어웨어 1.05 실행 파일 분석과 DOSBox 실행 기록을 기준으로, 개발 시나리오 3개와 수정 전 봉인한 검증 시나리오 1개(총 4개 시나리오, 모든 기록 시점의 11개 상태값)에서 오차 없이 일치합니다. 실험에 사용한 15Hz는 직접 정한 주기이며 원작의 고유 주기를 측정한 값은 아닙니다.
 - **클린룸 빌드:** 배포 파일에 원작 게임 데이터나 실행 파일이 섞이지 않았는지 빌드 시 자동으로 검사합니다.
 - **아직 검증하지 못한 것:** 전 스테이지 완주 검증은 자동 봇으로 수행했으며, 사람이 처음부터 끝까지 직접 플레이하는 테스트와 BGM 청음 검수, 네이티브 Safari/Firefox 전체 확인은 아직 남아 있습니다. 초기 부트스트랩 문서 일부는 Codex로 작성했고, 바이너리 분석은 Kiro 내 MCP가 아닌 REA CLI로 실행했습니다.
 - **참고 링크:** [GitHub (MIT)](https://github.com/men16922/REANIMATOR) · [Kiro 작업 기록](https://github.com/men16922/REANIMATOR/blob/main/docs/KIRO_USAGE.md) · [실험 기록](https://github.com/men16922/REANIMATOR/blob/main/docs/evidence/G2_REPORT.md)
-
-</details>
