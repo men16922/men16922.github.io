@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.0b42dcf1.css",
-    "main.js": "/static/js/main.cbff0da5.js",
+    "main.css": "/static/css/main.10f4613a.css",
+    "main.js": "/static/js/main.c630001a.js",
     "static/css/64.1631bd5b.chunk.css": "/static/css/64.1631bd5b.chunk.css",
     "static/js/64.56dc6704.chunk.js": "/static/js/64.56dc6704.chunk.js",
     "static/css/769.fafd3974.chunk.css": "/static/css/769.fafd3974.chunk.css",
@@ -11,13 +11,14 @@
     "static/media/Montserrat-Regular.ttf": "/static/media/Montserrat-Regular.3cd786652b8a2e9d41f2.ttf",
     "static/media/global.jpg": "/static/media/global.14015e4de2384343f061.jpg",
     "static/media/bigdata.jpg": "/static/media/bigdata.6410f3ea64f6a6fa0fb0.jpg",
+    "static/media/aws-certified-data-engineer-associate.png": "/static/media/aws-certified-data-engineer-associate.df64a60b098ea227bab2.png",
     "static/media/Agustina.woff": "/static/media/Agustina.eb0c59dda4cc308cba96.woff",
     "static/media/GCP_ACE.png": "/static/media/GCP_ACE.d6f4effe4070ea921d84.png",
     "static/media/AIP.png": "/static/media/AIP.094c7b017c6bff56dbaf.png",
     "static/media/kr_cert.png": "/static/media/kr_cert.5ef79d097531cb481167.png",
     "static/media/opic.png": "/static/media/opic.7f9083aeaca42886b8cb.png",
-    "static/media/aws-partner-forward-deployed-engineer-fde-advanced.1.png": "/static/media/aws-partner-forward-deployed-engineer-fde-advanced.1.d2dc34618de7c1ecbcde.png",
-    "static/media/aws-partner-forward-deployed-engineer-fde-validated.png": "/static/media/aws-partner-forward-deployed-engineer-fde-validated.c87fadd2387c6633d5f4.png",
+    "static/media/aws-partner-forward-deployed-engineer-fde-advanced.1.png": "/static/media/aws-partner-forward-deployed-engineer-fde-advanced.1.f00fa0af902bdbec2f4f.png",
+    "static/media/aws-partner-forward-deployed-engineer-fde-validated.png": "/static/media/aws-partner-forward-deployed-engineer-fde-validated.13bcd71dd182c382c9c4.png",
     "static/media/awskrug.png": "/static/media/awskrug.5fad9ecfac9d1381ae7e.png",
     "static/media/CKA.png": "/static/media/CKA.4d6b6316cbda8145525b.png",
     "static/media/mlops.png": "/static/media/mlops.2be4b11035d2ea78853d.png",
@@ -28,7 +29,6 @@
     "static/media/SAP.png": "/static/media/SAP.d2af85ee369870e9d173.png",
     "static/media/CLF.png": "/static/media/CLF.1d4d9fa250269a5b5067.png",
     "static/media/SCS.png": "/static/media/SCS.ed5665cca27ba7bd8043.png",
-    "static/media/AWS-DEA.png": "/static/media/AWS-DEA.aa47d00d7e3327f2d827.png",
     "static/media/hack2skill.png": "/static/media/hack2skill.dac2e75f8c7a668a3da9.png",
     "static/media/DVA.png": "/static/media/DVA.e57555d245800533d77c.png",
     "static/media/sqld.png": "/static/media/sqld.6623ebd535adb37473bc.png",
@@ -41,15 +41,15 @@
     "static/media/CKS.png": "/static/media/CKS.42e349620887fab21397.png",
     "static/media/ai-practitioner.png": "/static/media/ai-practitioner.9ce34c95ad7a16154905.png",
     "index.html": "/index.html",
-    "main.0b42dcf1.css.map": "/static/css/main.0b42dcf1.css.map",
-    "main.cbff0da5.js.map": "/static/js/main.cbff0da5.js.map",
+    "main.10f4613a.css.map": "/static/css/main.10f4613a.css.map",
+    "main.c630001a.js.map": "/static/js/main.c630001a.js.map",
     "64.1631bd5b.chunk.css.map": "/static/css/64.1631bd5b.chunk.css.map",
     "64.56dc6704.chunk.js.map": "/static/js/64.56dc6704.chunk.js.map",
     "769.fafd3974.chunk.css.map": "/static/css/769.fafd3974.chunk.css.map",
     "769.bd57ed0e.chunk.js.map": "/static/js/769.bd57ed0e.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.0b42dcf1.css",
-    "static/js/main.cbff0da5.js"
+    "static/css/main.10f4613a.css",
+    "static/js/main.c630001a.js"
   ]
 }
