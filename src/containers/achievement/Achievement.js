@@ -25,13 +25,15 @@ export default function Achievement() {
   const CATEGORY_ORDER = [
     "Awards",
     "AWS",
+    "AWS Partner",
     "Kubernetes",
     "Google Cloud",
     "misc"
   ];
   const CATEGORY_LABEL = {
     Awards: "Awards & Recognition",
-    AWS: "AWS",
+    AWS: "AWS Certifications",
+    "AWS Partner": "AWS Partner Badges",
     Kubernetes: "Kubernetes",
     "Google Cloud": "Google Cloud",
     misc: "Etc"
