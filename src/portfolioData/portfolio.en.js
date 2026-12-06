@@ -601,6 +601,31 @@ const achievementSection = {
       ]
     },
     {
+      title: "AWS Partner: Forward Deployed Engineer (FDE) - Advanced",
+      subtitle: "Verified by AWS in 2026",
+      image: require("../assets/images/aws-partner-forward-deployed-engineer-fde-advanced.1.png"),
+      imageAlt: "AWS Partner: Forward Deployed Engineer (FDE) - Advanced badge",
+      footerLink: [
+        {
+          name: "Certification",
+          url: "https://www.credly.com/badges/e5339266-ae30-4bda-a58e-e8ef3fe74799/public_url"
+        }
+      ]
+    },
+    {
+      title: "AWS Partner: Forward Deployed Engineer (FDE) - Validated",
+      subtitle: "Verified by AWS in 2026",
+      image: require("../assets/images/aws-partner-forward-deployed-engineer-fde-validated.png"),
+      imageAlt:
+        "AWS Partner: Forward Deployed Engineer (FDE) - Validated badge",
+      footerLink: [
+        {
+          name: "Certification",
+          url: "https://www.credly.com/badges/a303c5eb-8b5f-4cf8-b73b-76c92ccee2ba/public_url"
+        }
+      ]
+    },
+    {
       title: "AWS Certified Data Engineer - Associate",
       subtitle: "Verified by AWS in 2026",
       image: require("../assets/images/AWS-DEA.png"),
