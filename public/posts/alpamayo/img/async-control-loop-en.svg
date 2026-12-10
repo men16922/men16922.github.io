@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Asynchronous interaction between the 0.1s safety guard and 4-7s Alpamayo AI planner">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="320" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- Actor Headers -->
+  <rect x="44" y="18" width="184" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="136" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Simulated Vehicle</text>
+  <text x="136" y="54" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#2563eb">(0.1s / 10 Hz)</text>
+
+  <rect x="288" y="18" width="184" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+  <text x="380" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Safety Guard</text>
+  <text x="380" y="54" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#059669">(Reflex Controller)</text>
+
+  <rect x="532" y="18" width="184" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+  <text x="624" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Alpamayo AI</text>
+  <text x="624" y="54" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#d97706">(Reasoning Brain)</text>
+
+  <!-- Lifelines -->
+  <line x1="136" y1="62" x2="136" y2="296" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" />
+  <line x1="380" y1="62" x2="380" y2="296" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" />
+  <line x1="624" y1="62" x2="624" y2="296" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" />
+
+  <!-- Top Loop Box -->
+  <rect x="34" y="80" width="386" height="104" rx="8" fill="#ffffff" fill-opacity="0.88" stroke="#059669" stroke-width="1.25" stroke-dasharray="4 3" />
+  <rect x="34" y="80" width="166" height="24" rx="6" fill="#059669" />
+  <text x="117" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Every 0.1s / 10 Hz Loop</text>
+
+  <!-- Top Loop Arrows -->
+  <line x1="142" y1="126" x2="372" y2="126" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <text x="257" y="118" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">Send speed, lead gap, lane offset</text>
+
+  <line x1="374" y1="162" x2="144" y2="162" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
+  <text x="259" y="154" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">Apply braking guard &amp; ±0.45 m lane clamp</text>
+
+  <!-- Bottom Async Flow -->
+  <line x1="142" y1="224" x2="616" y2="224" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <text x="380" y="214" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">Send 6-camera frames async (HTTP 409 if busy)</text>
+
+  <line x1="618" y1="268" x2="388" y2="268" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-amber)" />
+  <text x="503" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">Update 6.4s strategy 4–7s later</text>
+</svg>

@@ -1,8 +1,16 @@
 # Progress Log
 
-Last Updated: 2026-11-29
+Last Updated: 2026-12-06
 
 This file maintains only recent incremental summaries (newest 3-5 items, ≤120 lines). Older entries are archived to `docs/archive/progress-YYYY-MM.md` via `/tidy-docs`.
+
+## 2026-12-06 — AWS Partner FDE badges deployed, DEA badge replaced, and badge sizing normalized
+- Status: Done; commits `e567670` and `fb3defc` pushed to `origin/master` and deployed via GitHub Actions `Build and Deploy` (Run `47608115635`, `success`).
+- Changed: Added `AWS Partner: Forward Deployed Engineer (FDE) - Advanced` (`e5339266`) and `Validated` (`a303c5eb`) badges to EN/KO `src/portfolioData/*`; separated them into a dedicated `AWS Partner Badges` category in `src/containers/achievement/Achievement.js` (renaming `AWS` to `AWS Certifications` and setting FDE button labels to `Badge`/`배지`).
+- Changed: Replaced `src/assets/images/AWS-DEA.png` with `src/assets/images/aws-certified-data-engineer-associate.png` (`600×600`); resized/optically padded both FDE badge PNGs (`1200×1200` → `510×510` centered in `600×600` transparent canvas); updated `.card-image` in `src/components/achievementCard/AchievementCard.scss` to fixed square `object-fit: contain` across desktop/mobile breakpoints.
+- Verified: `npx prettier --write` on touched JS/SCSS; Pillow dimension/alpha-bbox check (`600×600` RGBA); `make check` (`PASS src/App.test.js`, 1/1); `make smoke-local` (`Compiled successfully.`); `git diff --check` clean; GitHub Actions `Build and Deploy` Runs `47603368016` & `47608115635` (`success`).
+- Blockers: None (untracked `public/kr/` and `src/assets/images/1790755769346.pdf` remain excluded from git).
+- Next: Seed `[auto]` items into `docs/NEXT_PLAN.md` via `/overnight-seed` before unattended runs; optionally update stale `harness_root` pin (`0.7.0` → `2.2.0`) in `.claude/harness-config.json` and decide on untracked `public/kr/`.
 
 ## 2026-11-29 — AWS Certified Data Engineer - Associate certification deployed
 - Status: Done; commit `bf3d582` pushed to `origin/master` and deployed via GitHub Actions `Build and Deploy` (Run `46262282379`, `success`, 49s).

@@ -1,10 +1,10 @@
 # Status
 
-Last Updated: 2026-11-29
+Last Updated: 2026-12-06
 
 ## Current Baseline
 
-React 16 / CRA portfolio site, deployed to GitHub Pages (`master` at `bf3d582`, GitHub Actions `Build and Deploy` Run `46262282379` green). `make check` (`src/App.test.js`, 1/1) and `make smoke-local` both pass offline. Content spans EN/KO `src/portfolioData/*`, the Articles page (`/articles/*`, `/kr/articles/*`), `Awards & Recognition` (`Achievement.js` via `card.category`), and `talkSection.featured` spotlight cards (`Talks.js`).
+React 16 / CRA portfolio site, deployed to GitHub Pages (`master` at `fb3defc`, GitHub Actions `Build and Deploy` Run `47608115635` green). `make check` (`src/App.test.js`, 1/1) and `make smoke-local` both pass offline. Content spans EN/KO `src/portfolioData/*`, the Articles page (`/articles/*`, `/kr/articles/*`), `Awards & Recognition` / `AWS Certifications` / `AWS Partner Badges` (`Achievement.js` via `card.category`), and `talkSection.featured` spotlight cards (`Talks.js`).
 
 ## Active Focus
 

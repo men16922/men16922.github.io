@@ -106,6 +106,32 @@ export const articles = [
   {
     platform: "portfolio",
     lang: "en",
+    slug: "alpamayo",
+    title: "Why Physical AI Cannot Be Completed by a Single Model Alone",
+    excerpt:
+      "What closed-loop 3D driving experiments with NVIDIA Alpamayo 2 Edge reveal about separating reasoning models from safety controllers, debugging a curved-road coordinate bug (laneOffset), and Hyundai×NVIDIA's Physical AI roadmap.",
+    category: "Physical AI · Autonomous Driving",
+    readTime: "9 min read",
+    date: "2026-12-10",
+    url: "/articles/alpamayo",
+    source: "/posts/alpamayo/en.md"
+  },
+  {
+    platform: "portfolio",
+    lang: "ko",
+    slug: "alpamayo",
+    title: "피지컬 AI는 왜 모델 하나만으로 완성되지 않는가",
+    excerpt:
+      "엔비디아 알파마요(Alpamayo 2 Edge) 가상 주행 실험으로 확인한 추론 모델과 안전 제어의 역할 분담, 제어 코드 좌표 버그(laneOffset) 디버깅, 그리고 현대차·한국 제조업에 남기는 시사점.",
+    category: "Physical AI · 자율주행",
+    readTime: "8분",
+    date: "2026-12-10",
+    url: "/kr/articles/alpamayo",
+    source: "/posts/alpamayo/ko.md"
+  },
+  {
+    platform: "portfolio",
+    lang: "en",
     slug: "reanimator",
     title: "Building REANIMATOR: Analyzing and Reimagining a DOS Game",
     excerpt:

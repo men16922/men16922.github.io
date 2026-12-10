@@ -1,6 +1,6 @@
 # Agent Brief
 
-Last Updated: 2026-11-29
+Last Updated: 2026-12-06
 
 This file is a compressed context for session start (≤60 lines). For details, open linked documents only when needed.
 
@@ -9,7 +9,7 @@ This file is a compressed context for session start (≤60 lines). For details, 
 ## Snapshot
 
 React 16 (Create React App) personal portfolio site based on the developerFolio template, deployed to
-GitHub Pages at https://men16922.github.io (`master` at `bf3d582`). Content lives in `src/portfolio.js`,
+GitHub Pages at https://men16922.github.io (`master` at `fb3defc`). Content lives in `src/portfolio.js`,
 `src/portfolioData/*` (EN/KO), and `src/content/articles.js` (`public/posts/*`). Published sections
 include the Articles page, `Awards & Recognition` (`Achievement.js`), and `talkSection.featured` (`Talks.js`).
 Baseline: `make check` (1/1) and `make smoke-local` green offline; Actions `Build and Deploy` green.
