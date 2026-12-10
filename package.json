@@ -57,5 +57,8 @@
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "dotenv": "^8.2.0",
     "prettier": "^2.3.1"
+  },
+  "overrides": {
+    "websocket-driver": "0.8.3"
   }
 }
