@@ -2,7 +2,7 @@ import React, {useContext} from "react";
 import "./Talks.scss";
 import Button from "../../components/button/Button";
 import {talkSection} from "../../portfolio";
-import {Fade} from "react-reveal";
+import {Fade} from "../../components/reveal/Reveal";
 import StyleContext from "../../contexts/StyleContext";
 
 export default function Talks() {

@@ -1,7 +1,7 @@
 import React, {useContext, useState, useEffect} from "react";
 import "./StartupProjects.scss";
 import {bigProjects} from "../../portfolio";
-import {Fade} from "react-reveal";
+import {Fade} from "../../components/reveal/Reveal";
 import StyleContext from "../../contexts/StyleContext";
 import Collapsible from "../../components/collapsible/Collapsible";
 

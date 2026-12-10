@@ -4,22 +4,22 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 
 ## Project Overview
 
-This is a React-based personal portfolio website built using the developerFolio template. It showcases professional experience, skills, projects, certifications, and blog posts. The site is deployed to GitHub Pages and integrates with GitHub API and Medium RSS to dynamically fetch content.
+This is a React-based personal portfolio website built using the developerFolio template. It showcases professional experience, skills, projects, certifications, and blog posts. The site is deployed to GitHub Pages and integrates with GitHub API to dynamically fetch profile content.
 
 ## Technology Stack
 
-- **Frontend Framework**: React 16 with Create React App
+- **Frontend Framework**: React 18 with Vite
 - **Styling**: SASS/SCSS for component styling
-- **Build Tool**: react-scripts (Create React App)
+- **Build Tool**: Vite
 - **Deployment**: GitHub Pages via gh-pages package
-- **APIs**: GitHub GraphQL API for profile/repos, Medium RSS via rss2json for blog posts
+- **APIs**: GitHub GraphQL API for profile/repos, external article links
 - **CI/CD**: GitHub Actions for automated builds and deployments
 
 ## Development Commands
 
 ### Essential Commands
 ```bash
-# Start development server (fetches GitHub/Medium data, then runs dev server)
+# Start development server (fetches GitHub profile data, then runs dev server)
 npm start
 
 # Build for production (fetches data, creates optimized build in /build)
@@ -31,6 +31,9 @@ npm run deploy
 # Run tests
 npm test
 
+# Offline production build (without external data fetching)
+npm run build:local
+
 # Format code with Prettier
 npm run format
 
@@ -39,6 +42,7 @@ npm run check-format
 ```
 
 ### Environment Setup
+Use Node.js 24.15+ (24 LTS) and install locked dependencies with `npm ci`.
 Copy `env.example` to `.env` and configure:
 ```bash
 cp env.example .env
@@ -48,13 +52,12 @@ Required environment variables:
 - `REACT_APP_GITHUB_TOKEN`: GitHub personal access token (no scopes needed, just for rate limiting)
 - `GITHUB_USERNAME`: Your GitHub username
 - `USE_GITHUB_DATA`: Set to "true" to fetch GitHub profile data dynamically
-- `MEDIUM_USERNAME`: Your Medium username (optional)
 
 ## Architecture and Structure
 
 ### Core Configuration
 - **`src/portfolio.js`**: Main configuration file containing all portfolio content (greeting, skills, experience, projects, etc.). This is the primary file to edit when updating portfolio content.
-- **`public/index.html`**: HTML template with SEO meta tags - update title and meta descriptions here
+- **`index.html`**: HTML template with SEO meta tags - update title and meta descriptions here
 - **`src/_globalColor.scss`**: Global color scheme and theme variables
 
 ### Directory Structure
@@ -69,16 +72,15 @@ src/
 │   ├── lottie/        # Lottie animation JSON files
 │   └── fonts/         # Custom fonts
 ├── portfolio.js       # Main configuration - edit this to customize content
-├── App.js             # Main application component with routing
+├── App.jsx             # Main application component with routing
 └── _globalColor.scss  # Global theme colors
 ```
 
 ### Data Fetching Flow
 The `fetch.js` script runs automatically before `npm start` and `npm run build`:
 1. Fetches GitHub profile data via GraphQL API (pinned repos, bio, avatar)
-2. Fetches Medium blog posts via RSS2JSON API
-3. Saves data to `public/profile.json` and `public/blogs.json`
-4. React components read these files at runtime to display dynamic content
+2. Saves data to `public/profile.json`
+3. React components read this file at runtime; articles use repository-managed Markdown and external links
 
 ### Component Architecture
 - **Components**: Self-contained, reusable UI elements (e.g., `experienceCard`, `blogCard`, `githubRepoCard`)
@@ -114,7 +116,7 @@ Download Lottie JSON files from [lottiefiles.com](https://lottiefiles.com/) and 
 The repository uses GitHub Actions for CI/CD:
 - **Trigger**: Pushes to master branch, manual workflow dispatch, or weekly on Mondays at 12:00 UTC
 - **Workflow**: `.github/workflows/deploy.yml`
-  1. Fetches GitHub/Medium data using repository secrets
+  1. Fetches GitHub profile data using repository secrets
   2. Installs dependencies
   3. Builds production bundle
   4. Deploys to `gh-pages` branch

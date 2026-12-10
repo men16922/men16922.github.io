@@ -1,0 +1,19 @@
+.portfolio-reveal {
+  opacity: var(--reveal-opacity, 0);
+  transform: translate(var(--reveal-x, 0), var(--reveal-y, 0));
+  transition: opacity var(--reveal-duration, 1s),
+    transform var(--reveal-duration, 1s);
+}
+
+.portfolio-reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

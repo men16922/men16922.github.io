@@ -4,6 +4,42 @@ import {articleChannels} from "../content/articles";
 import emoji from "react-easy-emoji";
 import splashAnimation from "../assets/lottie/splashAnimation";
 
+import imageHyundaiLogo2 from "../assets/images/hyundaiLogo2.png";
+import imageBithumb from "../assets/images/bithumb.png";
+import imageDanal from "../assets/images/Danal.png";
+import imageHGU from "../assets/images/HGU.png";
+import imageBigdata from "../assets/images/bigdata.jpg";
+import imageMlops from "../assets/images/mlops.png";
+import imageHack2skill from "../assets/images/hack2skill.png";
+import imageAws from "../assets/images/aws.png";
+import imageReinvent from "../assets/images/reinvent.jpeg";
+import imageAwskrug from "../assets/images/awskrug.png";
+import imageGlobal from "../assets/images/global.jpg";
+import imageGcp from "../assets/images/gcp.png";
+import imageHyundaiLogo from "../assets/images/hyundaiLogo.png";
+import imageHack2skillSpecialRecognition from "../assets/images/hack2skill-special-recognition.png";
+import imageAwsPartnerForwardDeployedEngineerFdeAdvanced1 from "../assets/images/aws-partner-forward-deployed-engineer-fde-advanced.1.png";
+import imageAwsPartnerForwardDeployedEngineerFdeValidated from "../assets/images/aws-partner-forward-deployed-engineer-fde-validated.png";
+import imageAwsCertifiedDataEngineerAssociate from "../assets/images/aws-certified-data-engineer-associate.png";
+import imageCLF from "../assets/images/CLF.png";
+import imageSCS from "../assets/images/SCS.png";
+import imageAIP from "../assets/images/AIP.png";
+import imageSAP from "../assets/images/SAP.png";
+import imageGenAILeader from "../assets/images/GenAI_Leader.png";
+import imageGCPACE from "../assets/images/GCP_ACE.png";
+import imageCOA from "../assets/images/COA.png";
+import imageAiPractitioner from "../assets/images/ai-practitioner.png";
+import imageCKS from "../assets/images/CKS.png";
+import imageDVA from "../assets/images/DVA.png";
+import imageCKAD from "../assets/images/CKAD.png";
+import imageCKA from "../assets/images/CKA.png";
+import imageAwsCert from "../assets/images/aws_cert.png";
+import imageSqld from "../assets/images/sqld.png";
+import imageHMC from "../assets/images/HMC.png";
+import imageKrCert from "../assets/images/kr_cert.png";
+import imageOpic from "../assets/images/opic.png";
+import imageFlowerLabsFeatured from "../assets/images/flower-labs-featured.jpg";
+
 const splashScreen = {
   enabled: true,
   animation: splashAnimation,
@@ -253,7 +289,7 @@ const workExperiences = {
     {
       role: "Backend Developer / Technical Architect",
       company: "Hyundai AutoEver",
-      companylogo: require("../assets/images/hyundaiLogo2.png"),
+      companylogo: imageHyundaiLogo2,
       date: "2023 – Present",
       desc: "Led backend architecture for Hyundai's global EV charging platform (eMSP), including the unified global app.",
       descBullets: [
@@ -269,7 +305,7 @@ const workExperiences = {
     {
       role: "SRE Engineer",
       company: "Bithumb Korea",
-      companylogo: require("../assets/images/bithumb.png"),
+      companylogo: imageBithumb,
       date: "2022 – 2023",
       desc: "Improved system reliability and monitoring for high-volume crypto exchange infrastructure.",
       descBullets: [
@@ -283,7 +319,7 @@ const workExperiences = {
     {
       role: "Backend Developer",
       company: "Danal",
-      companylogo: require("../assets/images/Danal.png"),
+      companylogo: imageDanal,
       date: "2020 – 2022",
       desc: "Developed global/domestic payment APIs and simplified payment solutions for PG platforms.",
       descBullets: [
@@ -304,14 +340,14 @@ const educationInfo = {
       items: [
         {
           schoolName: "Handong Global University",
-          logo: require("../assets/images/HGU.png"),
+          logo: imageHGU,
           subHeader: "Bachelor of Science in Computer Science",
           duration: "February 2011 - February 2020",
           desc: "Dual B.S. in Computer & Electronic Engineering and Business Economics"
         },
         {
           schoolName: "Machine Learning & Big Data Platform Development",
-          logo: require("../assets/images/bigdata.jpg"),
+          logo: imageBigdata,
           subHeader: "Big Data · Machine Learning Bootcamp",
           duration: "February 2020 - July 2020",
           desc:
@@ -320,21 +356,21 @@ const educationInfo = {
         },
         {
           schoolName: "MLOps Pipeline Implementation Workshop",
-          logo: require("../assets/images/mlops.png"),
+          logo: imageMlops,
           subHeader: "MLOps · Model Serving",
           duration: "December 2025",
           desc: "Model deployment and serving using MLflow + KServe. Hands-on practice with CI/CD/CT pipeline configuration and monitoring"
         },
         {
           schoolName: "Google Cloud Gen AI Academy APAC 2026 - Cohort 2",
-          logo: require("../assets/images/hack2skill.png"),
+          logo: imageHack2skill,
           subHeader: "Google Cloud · Hack2skill Academy",
           duration: "2026",
           desc: "Completed hands-on learning focused on building real-world AI solutions powered by data, analytics, and intelligent systems on Google Cloud"
         },
         {
           schoolName: "Google Cloud Gen AI Academy APAC 2026 - Cohort 3",
-          logo: require("../assets/images/hack2skill.png"),
+          logo: imageHack2skill,
           subHeader: "Google Cloud · Hack2skill Academy",
           duration: "2026",
           desc: "Completed hands-on learning focused on accelerating AI with Cloud Run - building, deploying, and orchestrating intelligent systems on Google Cloud"
@@ -342,7 +378,7 @@ const educationInfo = {
         {
           schoolName:
             "Google Cloud Gen AI Academy APAC 2026 - Cohort 3 Ideathon",
-          logo: require("../assets/images/hack2skill.png"),
+          logo: imageHack2skill,
           subHeader: "Google Cloud · Hack2skill Academy",
           duration: "2026",
           desc: "Completed the Cohort 3 Ideathon challenge focused on designing and building production-ready AI agent solutions on Google Cloud"
@@ -354,7 +390,7 @@ const educationInfo = {
       items: [
         {
           schoolName: "Architecting & Operations on AWS",
-          logo: require("../assets/images/aws.png"),
+          logo: imageAws,
           subHeader: "AWS Workshops · Jam",
           duration: "2025",
           desc:
@@ -363,7 +399,7 @@ const educationInfo = {
         },
         {
           schoolName: "Developing & Data on AWS",
-          logo: require("../assets/images/aws.png"),
+          logo: imageAws,
           subHeader: "AWS Workshops",
           duration: "2025",
           desc:
@@ -372,7 +408,7 @@ const educationInfo = {
         },
         {
           schoolName: "Containers & Migration on AWS",
-          logo: require("../assets/images/aws.png"),
+          logo: imageAws,
           subHeader: "AWS Workshops",
           duration: "2025",
           desc:
@@ -381,7 +417,7 @@ const educationInfo = {
         },
         {
           schoolName: "Agentic AI on AWS",
-          logo: require("../assets/images/aws.png"),
+          logo: imageAws,
           subHeader: "AWS Workshops · Bedrock",
           duration: "2025",
           desc: "Agentic AI Foundations and Building Agentic AI with Amazon Bedrock AgentCore."
@@ -393,14 +429,14 @@ const educationInfo = {
       items: [
         {
           schoolName: "AWS re:Invent 2025 — HMG Recap Session",
-          logo: require("../assets/images/reinvent.jpeg"),
+          logo: imageReinvent,
           subHeader: "Global Cloud Conference · Speaker",
           duration: "December 2025",
           desc: "Selected as company-sponsored attendee and recap session speaker. Presented HMG cloud architecture findings covering Agentic AI (Strands), and cloud-native patterns adopted in Hyundai's global EV platform."
         },
         {
           schoolName: "DevTalk_Around_AI",
-          logo: require("../assets/images/hyundaiLogo2.png"),
+          logo: imageHyundaiLogo2,
           subHeader: "AI Technology Conference · Speaker",
           duration: "December 2025",
           desc:
@@ -409,7 +445,7 @@ const educationInfo = {
         },
         {
           schoolName: "AWSKRUG Community",
-          logo: require("../assets/images/awskrug.png"),
+          logo: imageAwskrug,
           subHeader: "AWS Technical Community",
           duration: "June 2025 ~ Present",
           desc: "Continuous participation in AI Engineering, Container, Serverless, and DevOps meetups"
@@ -421,7 +457,7 @@ const educationInfo = {
       items: [
         {
           schoolName: "Language & Global Experience",
-          logo: require("../assets/images/global.jpg"),
+          logo: imageGlobal,
           subHeader: "English & International Experience",
           duration: "2014 - Present",
           desc:
@@ -445,7 +481,7 @@ const bigProjects = {
     "Representative projects and platform work that define my technical brand",
   projects: [
     {
-      image: require("../assets/images/gcp.png"),
+      image: imageGcp,
       projectName: "EV Charging Agent — Google Cloud",
       projectDesc: `
 An explainable EV-charging agent on Google Cloud — Gemini reasoning, BigQuery analytics, and hybrid routing.`,
@@ -461,7 +497,7 @@ An explainable EV-charging agent on Google Cloud — Gemini reasoning, BigQuery 
       ]
     },
     {
-      image: require("../assets/images/aws.png"),
+      image: imageAws,
       projectName: "SlackOps — AI DevOps Agent",
       projectDesc: `
 A Slack-native AI DevOps agent on AWS that turns noisy alerts into context, routes actions, and speeds up incident response.`,
@@ -477,7 +513,7 @@ A Slack-native AI DevOps agent on AWS that turns noisy alerts into context, rout
       ]
     },
     {
-      image: require("../assets/images/aws.png"),
+      image: imageAws,
       projectName: "Hackathon Builds — Brandy and Applied GenAI Prototypes",
       projectDesc: `
 Fast end-to-end serverless multi-agent prototypes (Brandy + applied GenAI) on Amazon Bedrock and Step Functions.`,
@@ -493,7 +529,7 @@ Fast end-to-end serverless multi-agent prototypes (Brandy + applied GenAI) on Am
       ]
     },
     {
-      image: require("../assets/images/hyundaiLogo.png"),
+      image: imageHyundaiLogo,
       projectName: "AWS Incident Agent — EV DevOps Agent",
       projectDesc: `
 An AWS-native incident agent for EV-charging ops — alert correlation, runbook execution, and cause analysis.`,
@@ -505,7 +541,7 @@ An AWS-native incident agent for EV-charging ops — alert correlation, runbook 
       ]
     },
     {
-      image: require("../assets/images/hyundaiLogo.png"),
+      image: imageHyundaiLogo,
       projectName: "Global eMSP Platform",
       projectDesc: `
 A global EV-charging backend (subscription, member, vehicle, payment) on AWS EKS Fargate MSA with Kafka and observability.`,
@@ -517,7 +553,7 @@ A global EV-charging backend (subscription, member, vehicle, payment) on AWS EKS
       ]
     },
     {
-      image: require("../assets/images/bithumb.png"),
+      image: imageBithumb,
       projectName: "Bithumb — Exchange Reliability & SRE",
       projectDesc: `
 SRE for a high-volume crypto exchange — Kafka-based alerting, consistency dashboards, and a postmortem-driven reliability culture.`,
@@ -529,7 +565,7 @@ SRE for a high-volume crypto exchange — Kafka-based alerting, consistency dash
       ]
     },
     {
-      image: require("../assets/images/Danal.png"),
+      image: imageDanal,
       projectName: "Danal — Payment Platform APIs",
       projectDesc: `
 Global/domestic payment & simplified-payment integrations on Spring Boot (Cafe24, LG Pay, Alipay, BOKU, EXIMBAY).`,
@@ -555,7 +591,7 @@ const achievementSection = {
         "Google Cloud Gen AI Academy APAC Cohort 3 — Special Recognition ($600 Prize)",
       subtitle:
         "Great Vector Search Implementation (Reflections Journal) · 1 of 5 APAC recipients · Google Cloud & Hack2skill · Sep 2026",
-      image: require("../assets/images/hack2skill-special-recognition.png"),
+      image: imageHack2skillSpecialRecognition,
       imageAlt: "Google Cloud Gen AI Academy APAC Cohort 3 Special Recognition",
       footerLink: [
         {
@@ -567,7 +603,7 @@ const achievementSection = {
     {
       title: "Google Cloud Gen AI Academy APAC 2026 - Cohort 3 Ideathon",
       subtitle: "Verified by Google Cloud & Hack2skill in 2026",
-      image: require("../assets/images/hack2skill.png"),
+      image: imageHack2skill,
       imageAlt: "Google Cloud Gen AI Academy Badge",
       footerLink: [
         {
@@ -579,7 +615,7 @@ const achievementSection = {
     {
       title: "Google Cloud Gen AI Academy APAC 2026 - Cohort 3",
       subtitle: "Verified by Google Cloud & Hack2skill in 2026",
-      image: require("../assets/images/hack2skill.png"),
+      image: imageHack2skill,
       imageAlt: "Google Cloud Gen AI Academy Badge",
       footerLink: [
         {
@@ -591,7 +627,7 @@ const achievementSection = {
     {
       title: "Google Cloud Gen AI Academy APAC 2026 - Cohort 2",
       subtitle: "Verified by Google Cloud & Hack2skill in 2026",
-      image: require("../assets/images/hack2skill.png"),
+      image: imageHack2skill,
       imageAlt: "Google Cloud Gen AI Academy Badge",
       footerLink: [
         {
@@ -604,7 +640,7 @@ const achievementSection = {
       category: "AWS Partner",
       title: "AWS Partner: Forward Deployed Engineer (FDE) - Advanced",
       subtitle: "Verified by AWS in 2026",
-      image: require("../assets/images/aws-partner-forward-deployed-engineer-fde-advanced.1.png"),
+      image: imageAwsPartnerForwardDeployedEngineerFdeAdvanced1,
       imageAlt: "AWS Partner: Forward Deployed Engineer (FDE) - Advanced badge",
       footerLink: [
         {
@@ -617,7 +653,7 @@ const achievementSection = {
       category: "AWS Partner",
       title: "AWS Partner: Forward Deployed Engineer (FDE) - Validated",
       subtitle: "Verified by AWS in 2026",
-      image: require("../assets/images/aws-partner-forward-deployed-engineer-fde-validated.png"),
+      image: imageAwsPartnerForwardDeployedEngineerFdeValidated,
       imageAlt:
         "AWS Partner: Forward Deployed Engineer (FDE) - Validated badge",
       footerLink: [
@@ -630,7 +666,7 @@ const achievementSection = {
     {
       title: "AWS Certified Data Engineer - Associate",
       subtitle: "Verified by AWS in 2026",
-      image: require("../assets/images/aws-certified-data-engineer-associate.png"),
+      image: imageAwsCertifiedDataEngineerAssociate,
       imageAlt: "AWS Certified Data Engineer Associate badge",
       footerLink: [
         {
@@ -642,7 +678,7 @@ const achievementSection = {
     {
       title: "AWS Certified Cloud Practitioner",
       subtitle: "Verified by AWS in 2026",
-      image: require("../assets/images/CLF.png"),
+      image: imageCLF,
       imageAlt: "AWS Certified Cloud Practitioner badge",
       footerLink: [
         {
@@ -654,7 +690,7 @@ const achievementSection = {
     {
       title: "AWS Certified Security - Specialty",
       subtitle: "Verified by AWS in 2026",
-      image: require("../assets/images/SCS.png"),
+      image: imageSCS,
       imageAlt: "AWS Certified Security Specialty badge",
       footerLink: [
         {
@@ -666,7 +702,7 @@ const achievementSection = {
     {
       title: "AWS Certified Generative AI Developer - Professional",
       subtitle: "Verified by AWS in 2026",
-      image: require("../assets/images/AIP.png"),
+      image: imageAIP,
       imageAlt: "AWS Certified Generative AI Developer Professional badge",
       footerLink: [
         {
@@ -691,7 +727,7 @@ const achievementSection = {
     {
       title: "AWS Certified Solution Architect - Professional",
       subtitle: "Verified by AWS in 2026",
-      image: require("../assets/images/SAP.png"),
+      image: imageSAP,
       imageAlt: "GenAI Logo",
       footerLink: [
         {
@@ -703,7 +739,7 @@ const achievementSection = {
     {
       title: "Google Cloud Generative AI Leader",
       subtitle: "Verified by Google in 2026",
-      image: require("../assets/images/GenAI_Leader.png"),
+      image: imageGenAILeader,
       imageAlt: "GenAI Logo",
       footerLink: [
         {
@@ -715,7 +751,7 @@ const achievementSection = {
     {
       title: "Google Cloud Associate Cloud Engineer",
       subtitle: "Verified by Google in 2026",
-      image: require("../assets/images/GCP_ACE.png"),
+      image: imageGCPACE,
       imageAlt: "ACE Logo",
       footerLink: [
         {
@@ -727,7 +763,7 @@ const achievementSection = {
     {
       title: "AWS Certified CloudOps Engineer - Associate",
       subtitle: "Verified by AWS in 2026",
-      image: require("../assets/images/COA.png"),
+      image: imageCOA,
       imageAlt: "COA Logo",
       footerLink: [
         {
@@ -739,7 +775,7 @@ const achievementSection = {
     {
       title: "AWS Certified AI Practitioner",
       subtitle: "Verified by AWS in 2026",
-      image: require("../assets/images/ai-practitioner.png"),
+      image: imageAiPractitioner,
       imageAlt: "AIF Logo",
       footerLink: [
         {
@@ -751,7 +787,7 @@ const achievementSection = {
     {
       title: "Certified Kubernetes Security Specialist (CKS)",
       subtitle: "Verified by The Linux Foundation in 2026",
-      image: require("../assets/images/CKS.png"),
+      image: imageCKS,
       imageAlt: "CKS Logo",
       footerLink: [
         {
@@ -763,7 +799,7 @@ const achievementSection = {
     {
       title: "AWS Certified Developer - Associate",
       subtitle: "Verified by AWS in 2025",
-      image: require("../assets/images/DVA.png"),
+      image: imageDVA,
       imageAlt: "DVA Logo",
       footerLink: [
         {
@@ -775,7 +811,7 @@ const achievementSection = {
     {
       title: "Certified Kubernetes Application Developer (CKAD)",
       subtitle: "Verified by The Linux Foundation in 2025",
-      image: require("../assets/images/CKAD.png"),
+      image: imageCKAD,
       imageAlt: "CKAD Logo",
       footerLink: [
         {
@@ -787,7 +823,7 @@ const achievementSection = {
     {
       title: "Certified Kubernetes Administrator (CKA)",
       subtitle: "Verified by The Linux Foundation in 2025",
-      image: require("../assets/images/CKA.png"),
+      image: imageCKA,
       imageAlt: "CKA Logo",
       footerLink: [
         {
@@ -799,7 +835,7 @@ const achievementSection = {
     {
       title: "AWS Certified Solutions Architect - Associate",
       subtitle: "Verified by AWS in 2025",
-      image: require("../assets/images/aws_cert.png"),
+      image: imageAwsCert,
       imageAlt: "AWS Logo",
       footerLink: [
         {
@@ -811,7 +847,7 @@ const achievementSection = {
     {
       title: "SQLD (SQL Developer)",
       subtitle: "Issued by Korea Data Agency (한국데이터산업진흥원) in 2022",
-      image: require("../assets/images/sqld.png"),
+      image: imageSqld,
       imageAlt: "SQLD Certificate",
       footerLink: [
         {
@@ -823,7 +859,7 @@ const achievementSection = {
     {
       title: "Hyundai SPA (Speaking Proficiency Assessment) 46",
       subtitle: "Issued by HMG in 2024",
-      image: require("../assets/images/HMC.png"),
+      image: imageHMC,
       imageAlt: "HMG SPA Certificate",
       footerLink: [
         {
@@ -835,7 +871,7 @@ const achievementSection = {
     {
       title: "정보처리기사 (Engineer Information Processing)",
       subtitle: "Issued by HRDK (한국산업인력공단) in 2019",
-      image: require("../assets/images/kr_cert.png"),
+      image: imageKrCert,
       imageAlt: "정보처리기사 Certificate",
       footerLink: [
         {
@@ -847,7 +883,7 @@ const achievementSection = {
     {
       title: "OPIC - AL",
       subtitle: "Issued by ACTFL / YBM in 2021",
-      image: require("../assets/images/opic.png"),
+      image: imageOpic,
       imageAlt: "OPIc Certificate",
       footerLink: [
         {
@@ -860,7 +896,7 @@ const achievementSection = {
       category: "Awards",
       title: "Hyundai AutoEver Tech Dashboard - Grand Prize",
       subtitle: "2025.06",
-      image: require("../assets/images/hyundaiLogo2.png"),
+      image: imageHyundaiLogo2,
       imageAlt: "Hyundai AutoEver Award",
       footerLink: [
         {
@@ -894,7 +930,7 @@ const talkSection = {
         "Featured by Flower Labs (Official LinkedIn) — Endeavor 1.0 Independent Coding Benchmark",
       subtitle:
         "Independent three-file coding evaluation (10/10, 2nd fastest) cited and featured on Flower Labs' official LinkedIn with a direct link to the full review.",
-      image: require("../assets/images/flower-labs-featured.jpg"),
+      image: imageFlowerLabsFeatured,
       imageAlt: "Flower Labs Official LinkedIn Feature — Paul Choi",
       links: [
         {

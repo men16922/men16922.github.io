@@ -4,6 +4,42 @@ import {articleChannels} from "../content/articles";
 import emoji from "react-easy-emoji";
 import splashAnimation from "../assets/lottie/splashAnimation";
 
+import imageHyundaiLogo2 from "../assets/images/hyundaiLogo2.png";
+import imageBithumb from "../assets/images/bithumb.png";
+import imageDanal from "../assets/images/Danal.png";
+import imageHGU from "../assets/images/HGU.png";
+import imageBigdata from "../assets/images/bigdata.jpg";
+import imageMlops from "../assets/images/mlops.png";
+import imageHack2skill from "../assets/images/hack2skill.png";
+import imageAws from "../assets/images/aws.png";
+import imageReinvent from "../assets/images/reinvent.jpeg";
+import imageAwskrug from "../assets/images/awskrug.png";
+import imageGlobal from "../assets/images/global.jpg";
+import imageGcp from "../assets/images/gcp.png";
+import imageHyundaiLogo from "../assets/images/hyundaiLogo.png";
+import imageHack2skillSpecialRecognition from "../assets/images/hack2skill-special-recognition.png";
+import imageAwsPartnerForwardDeployedEngineerFdeAdvanced1 from "../assets/images/aws-partner-forward-deployed-engineer-fde-advanced.1.png";
+import imageAwsPartnerForwardDeployedEngineerFdeValidated from "../assets/images/aws-partner-forward-deployed-engineer-fde-validated.png";
+import imageAwsCertifiedDataEngineerAssociate from "../assets/images/aws-certified-data-engineer-associate.png";
+import imageCLF from "../assets/images/CLF.png";
+import imageSCS from "../assets/images/SCS.png";
+import imageAIP from "../assets/images/AIP.png";
+import imageSAP from "../assets/images/SAP.png";
+import imageGenAILeader from "../assets/images/GenAI_Leader.png";
+import imageGCPACE from "../assets/images/GCP_ACE.png";
+import imageCOA from "../assets/images/COA.png";
+import imageAiPractitioner from "../assets/images/ai-practitioner.png";
+import imageCKS from "../assets/images/CKS.png";
+import imageDVA from "../assets/images/DVA.png";
+import imageCKAD from "../assets/images/CKAD.png";
+import imageCKA from "../assets/images/CKA.png";
+import imageAwsCert from "../assets/images/aws_cert.png";
+import imageSqld from "../assets/images/sqld.png";
+import imageHMC from "../assets/images/HMC.png";
+import imageKrCert from "../assets/images/kr_cert.png";
+import imageOpic from "../assets/images/opic.png";
+import imageFlowerLabsFeatured from "../assets/images/flower-labs-featured.jpg";
+
 const splashScreen = {
   enabled: true,
   animation: splashAnimation,
@@ -246,7 +282,7 @@ const workExperiences = {
     {
       role: "백엔드 개발자 / Technical Architect",
       company: "현대오토에버",
-      companylogo: require("../assets/images/hyundaiLogo2.png"),
+      companylogo: imageHyundaiLogo2,
       date: "2023 – 현재",
       desc: "글로벌 통합 앱을 포함한 현대자동차 글로벌 전기차 충전 플랫폼(eMSP)의 백엔드 아키텍처를 주도했습니다.",
       descBullets: [
@@ -262,7 +298,7 @@ const workExperiences = {
     {
       role: "SRE 엔지니어",
       company: "빗썸코리아",
-      companylogo: require("../assets/images/bithumb.png"),
+      companylogo: imageBithumb,
       date: "2022 – 2023",
       desc: "대용량 암호화폐 거래소 인프라의 시스템 안정성 및 모니터링 개선",
       descBullets: [
@@ -276,7 +312,7 @@ const workExperiences = {
     {
       role: "백엔드 개발자",
       company: "다날",
-      companylogo: require("../assets/images/Danal.png"),
+      companylogo: imageDanal,
       date: "2020 – 2022",
       desc: "PG 플랫폼을 위한 글로벌/국내 결제 API 및 간편 결제 솔루션 개발",
       descBullets: [
@@ -297,14 +333,14 @@ const educationInfo = {
       items: [
         {
           schoolName: "한동대학교",
-          logo: require("../assets/images/HGU.png"),
+          logo: imageHGU,
           subHeader: "컴퓨터공학 학사",
           duration: "2011년 2월 - 2020년 2월",
           desc: "컴퓨터전자공학 및 경영경제학 복수 전공"
         },
         {
           schoolName: "머신러닝 기반 빅데이터 플랫폼 개발 전문가 양성과정",
-          logo: require("../assets/images/bigdata.jpg"),
+          logo: imageBigdata,
           subHeader: "빅데이터 · 머신러닝 전문 교육",
           duration: "2020년 2월 - 2020년 7월",
           desc:
@@ -313,21 +349,21 @@ const educationInfo = {
         },
         {
           schoolName: "MLOps 파이프라인 구현 실습",
-          logo: require("../assets/images/mlops.png"),
+          logo: imageMlops,
           subHeader: "MLOps · 모델 서빙",
           duration: "2025년 12월",
           desc: "MLflow + KServe 기반 모델 배포 및 서빙. CI/CD/CT 파이프라인 구성과 모니터링 실습"
         },
         {
           schoolName: "Google Cloud Gen AI Academy APAC 2026 - Cohort 2",
-          logo: require("../assets/images/hack2skill.png"),
+          logo: imageHack2skill,
           subHeader: "Google Cloud · Hack2skill 아카데미",
           duration: "2026년",
           desc: "Google Cloud 기반의 데이터, 분석 및 지능형 시스템을 활용한 실무 Generative AI 솔루션 구축 실습 수료"
         },
         {
           schoolName: "Google Cloud Gen AI Academy APAC 2026 - Cohort 3",
-          logo: require("../assets/images/hack2skill.png"),
+          logo: imageHack2skill,
           subHeader: "Google Cloud · Hack2skill 아카데미",
           duration: "2026년",
           desc: "Google Cloud 기반의 데이터, 분석 및 지능형 시스템을 활용한 실무 Generative AI 솔루션 구축 실습 수료"
@@ -335,7 +371,7 @@ const educationInfo = {
         {
           schoolName:
             "Google Cloud Gen AI Academy APAC 2026 - Cohort 3 Ideathon",
-          logo: require("../assets/images/hack2skill.png"),
+          logo: imageHack2skill,
           subHeader: "Google Cloud · Hack2skill 아카데미",
           duration: "2026년",
           desc: "Google Cloud 기반의 실무형 AI 에이전트 솔루션 설계 및 구축을 주제로 한 Cohort 3 아이디어톤 챌린지 수료"
@@ -347,7 +383,7 @@ const educationInfo = {
       items: [
         {
           schoolName: "Architecting & Operations on AWS",
-          logo: require("../assets/images/aws.png"),
+          logo: imageAws,
           subHeader: "AWS 워크샵 · Jam",
           duration: "2025년",
           desc:
@@ -356,7 +392,7 @@ const educationInfo = {
         },
         {
           schoolName: "Developing & Data on AWS",
-          logo: require("../assets/images/aws.png"),
+          logo: imageAws,
           subHeader: "AWS 워크샵",
           duration: "2025년",
           desc:
@@ -365,7 +401,7 @@ const educationInfo = {
         },
         {
           schoolName: "Containers & Migration on AWS",
-          logo: require("../assets/images/aws.png"),
+          logo: imageAws,
           subHeader: "AWS 워크샵",
           duration: "2025년",
           desc:
@@ -374,7 +410,7 @@ const educationInfo = {
         },
         {
           schoolName: "Agentic AI on AWS",
-          logo: require("../assets/images/aws.png"),
+          logo: imageAws,
           subHeader: "AWS 워크샵 · Bedrock",
           duration: "2025년",
           desc: "Agentic AI Foundations, Building Agentic AI with Amazon Bedrock AgentCore 수료."
@@ -386,14 +422,14 @@ const educationInfo = {
       items: [
         {
           schoolName: "AWS re:Invent 2025 - HMG 리캡 세션",
-          logo: require("../assets/images/reinvent.jpeg"),
+          logo: imageReinvent,
           subHeader: "글로벌 클라우드 컨퍼런스 · 발표",
           duration: "2025년 12월",
           desc: "회사 지원 참가자이자 리캡 세션 발표자로 선발. 현대차 그룹 글로벌 EV 플랫폼에 적용 가능한 Agentic AI(Strands), 클라우드 네이티브 아키텍처 인사이트를 발표"
         },
         {
           schoolName: "DevTalk_Around_AI",
-          logo: require("../assets/images/hyundaiLogo2.png"),
+          logo: imageHyundaiLogo2,
           subHeader: "AI 기술 컨퍼런스 · 발표",
           duration: "2025년 12월",
           desc:
@@ -402,7 +438,7 @@ const educationInfo = {
         },
         {
           schoolName: "AWSKRUG 소모임",
-          logo: require("../assets/images/awskrug.png"),
+          logo: imageAwskrug,
           subHeader: "AWS 기술 커뮤니티",
           duration: "2025년 6월 ~ 현재",
           desc: "AI Engineering, Container, Serverless, DevOps 소모임 지속 참여"
@@ -414,7 +450,7 @@ const educationInfo = {
       items: [
         {
           schoolName: "Language & Global Experience",
-          logo: require("../assets/images/global.jpg"),
+          logo: imageGlobal,
           subHeader: "영어 및 해외 경험",
           duration: "2014년 - 현재",
           desc:
@@ -437,7 +473,7 @@ const bigProjects = {
   subtitle: "기술 브랜딩의 중심이 되는 대표 프로젝트",
   projects: [
     {
-      image: require("../assets/images/gcp.png"),
+      image: imageGcp,
       projectName: "EV Charging Agent — Google Cloud",
       projectDesc: `
 Gemini·BigQuery·하이브리드 라우팅을 결합한 Google Cloud 기반 설명 가능 EV 충전 에이전트.`,
@@ -453,7 +489,7 @@ Gemini·BigQuery·하이브리드 라우팅을 결합한 Google Cloud 기반 설
       ]
     },
     {
-      image: require("../assets/images/aws.png"),
+      image: imageAws,
       projectName: "SlackOps - AI DevOps Agent",
       projectDesc: `
 노이즈 많은 장애 알림을 맥락으로 바꾸고 액션을 라우팅해 대응 속도를 높이는 Slack 기반 AI DevOps 에이전트.`,
@@ -469,7 +505,7 @@ Gemini·BigQuery·하이브리드 라우팅을 결합한 Google Cloud 기반 설
       ]
     },
     {
-      image: require("../assets/images/aws.png"),
+      image: imageAws,
       projectName: "Hackathon Builds - Brandy와 Applied GenAI Prototype",
       projectDesc: `
 Amazon Bedrock·Step Functions 기반 서버리스 멀티 에이전트 프로토타입(Brandy 등)을 빠르게 구현.`,
@@ -485,7 +521,7 @@ Amazon Bedrock·Step Functions 기반 서버리스 멀티 에이전트 프로토
       ]
     },
     {
-      image: require("../assets/images/hyundaiLogo.png"),
+      image: imageHyundaiLogo,
       projectName: "AWS Incident Agent - EV DevOps Agent",
       projectDesc: `
 알림 상관관계 분석·런북 실행·원인 분석을 수행하는 AWS 네이티브 EV 운영 인시던트 에이전트.`,
@@ -497,7 +533,7 @@ Amazon Bedrock·Step Functions 기반 서버리스 멀티 에이전트 프로토
       ]
     },
     {
-      image: require("../assets/images/hyundaiLogo.png"),
+      image: imageHyundaiLogo,
       projectName: "글로벌 eMSP 플랫폼",
       projectDesc: `
 구독·회원·차량·결제 도메인을 아우르는 글로벌 EV 충전 백엔드 — AWS EKS Fargate MSA, Kafka, Observability.`,
@@ -509,7 +545,7 @@ Amazon Bedrock·Step Functions 기반 서버리스 멀티 에이전트 프로토
       ]
     },
     {
-      image: require("../assets/images/bithumb.png"),
+      image: imageBithumb,
       projectName: "Bithumb — 거래소 신뢰성 & SRE",
       projectDesc: `
 대규모 암호화폐 거래소 SRE — Kafka 기반 알림, 정합성 대시보드, 포스트모템 신뢰성 문화.`,
@@ -521,7 +557,7 @@ Amazon Bedrock·Step Functions 기반 서버리스 멀티 에이전트 프로토
       ]
     },
     {
-      image: require("../assets/images/Danal.png"),
+      image: imageDanal,
       projectName: "Danal — 결제 플랫폼 API",
       projectDesc: `
 Spring Boot 기반 국내외 결제·간편결제 연동 (Cafe24, LG Pay, Alipay, BOKU, EXIMBAY).`,
@@ -547,7 +583,7 @@ const achievementSection = {
         "Google Cloud Gen AI Academy APAC Cohort 3 — Special Recognition 수상 ($600)",
       subtitle:
         "Great Vector Search Implementation (Reflections Journal) · APAC 우수 빌더 5인 선정 · Google Cloud & Hack2skill · 2026.09",
-      image: require("../assets/images/hack2skill-special-recognition.png"),
+      image: imageHack2skillSpecialRecognition,
       imageAlt:
         "Google Cloud Gen AI Academy APAC Cohort 3 Special Recognition 수상",
       footerLink: [
@@ -560,7 +596,7 @@ const achievementSection = {
     {
       title: "Google Cloud Gen AI Academy APAC 2026 - Cohort 3 Ideathon",
       subtitle: "Google Cloud & Hack2skill에서 2026년 인증",
-      image: require("../assets/images/hack2skill.png"),
+      image: imageHack2skill,
       imageAlt: "Google Cloud Gen AI Academy Badge",
       footerLink: [
         {
@@ -572,7 +608,7 @@ const achievementSection = {
     {
       title: "Google Cloud Gen AI Academy APAC 2026 - Cohort 3",
       subtitle: "Google Cloud & Hack2skill에서 2026년 인증",
-      image: require("../assets/images/hack2skill.png"),
+      image: imageHack2skill,
       imageAlt: "Google Cloud Gen AI Academy Badge",
       footerLink: [
         {
@@ -584,7 +620,7 @@ const achievementSection = {
     {
       title: "Google Cloud Gen AI Academy APAC 2026 - Cohort 2",
       subtitle: "Google Cloud & Hack2skill에서 2026년 인증",
-      image: require("../assets/images/hack2skill.png"),
+      image: imageHack2skill,
       imageAlt: "Google Cloud Gen AI Academy Badge",
       footerLink: [
         {
@@ -597,7 +633,7 @@ const achievementSection = {
       category: "AWS Partner",
       title: "AWS Partner: Forward Deployed Engineer (FDE) - Advanced",
       subtitle: "AWS에서 2026년 인증",
-      image: require("../assets/images/aws-partner-forward-deployed-engineer-fde-advanced.1.png"),
+      image: imageAwsPartnerForwardDeployedEngineerFdeAdvanced1,
       imageAlt: "AWS Partner: Forward Deployed Engineer (FDE) - Advanced badge",
       footerLink: [
         {
@@ -610,7 +646,7 @@ const achievementSection = {
       category: "AWS Partner",
       title: "AWS Partner: Forward Deployed Engineer (FDE) - Validated",
       subtitle: "AWS에서 2026년 인증",
-      image: require("../assets/images/aws-partner-forward-deployed-engineer-fde-validated.png"),
+      image: imageAwsPartnerForwardDeployedEngineerFdeValidated,
       imageAlt:
         "AWS Partner: Forward Deployed Engineer (FDE) - Validated badge",
       footerLink: [
@@ -623,7 +659,7 @@ const achievementSection = {
     {
       title: "AWS Certified Data Engineer - Associate",
       subtitle: "AWS에서 2026년 인증",
-      image: require("../assets/images/aws-certified-data-engineer-associate.png"),
+      image: imageAwsCertifiedDataEngineerAssociate,
       imageAlt: "AWS Certified Data Engineer Associate badge",
       footerLink: [
         {
@@ -635,7 +671,7 @@ const achievementSection = {
     {
       title: "AWS Certified Cloud Practitioner",
       subtitle: "AWS에서 2026년 인증",
-      image: require("../assets/images/CLF.png"),
+      image: imageCLF,
       imageAlt: "AWS Certified Cloud Practitioner badge",
       footerLink: [
         {
@@ -647,7 +683,7 @@ const achievementSection = {
     {
       title: "AWS Certified Security - Specialty",
       subtitle: "AWS에서 2026년 인증",
-      image: require("../assets/images/SCS.png"),
+      image: imageSCS,
       imageAlt: "AWS Certified Security Specialty badge",
       footerLink: [
         {
@@ -659,7 +695,7 @@ const achievementSection = {
     {
       title: "AWS Certified Generative AI Developer - Professional",
       subtitle: "AWS에서 2026년 인증",
-      image: require("../assets/images/AIP.png"),
+      image: imageAIP,
       imageAlt: "AWS Certified Generative AI Developer Professional badge",
       footerLink: [
         {
@@ -684,7 +720,7 @@ const achievementSection = {
     {
       title: "AWS Certified Solution Architect - Professional",
       subtitle: "AWS에서 2026년 인증",
-      image: require("../assets/images/SAP.png"),
+      image: imageSAP,
       imageAlt: "GenAI Logo",
       footerLink: [
         {
@@ -696,7 +732,7 @@ const achievementSection = {
     {
       title: "Google Cloud Generative AI Leader",
       subtitle: "Google에서 2026년 인증",
-      image: require("../assets/images/GenAI_Leader.png"),
+      image: imageGenAILeader,
       imageAlt: "GenAI Logo",
       footerLink: [
         {
@@ -708,7 +744,7 @@ const achievementSection = {
     {
       title: "Google Cloud Associate Cloud Engineer",
       subtitle: "Google에서 2026년 인증",
-      image: require("../assets/images/GCP_ACE.png"),
+      image: imageGCPACE,
       imageAlt: "ACE Logo",
       footerLink: [
         {
@@ -720,7 +756,7 @@ const achievementSection = {
     {
       title: "AWS Certified CloudOps Engineer - Associate",
       subtitle: "AWS에서 2026년 인증",
-      image: require("../assets/images/COA.png"),
+      image: imageCOA,
       imageAlt: "COA Logo",
       footerLink: [
         {
@@ -732,7 +768,7 @@ const achievementSection = {
     {
       title: "AWS Certified AI Practitioner",
       subtitle: "AWS에서 2026년 인증",
-      image: require("../assets/images/ai-practitioner.png"),
+      image: imageAiPractitioner,
       imageAlt: "AIF Logo",
       footerLink: [
         {
@@ -744,7 +780,7 @@ const achievementSection = {
     {
       title: "Certified Kubernetes Security Specialist (CKS)",
       subtitle: "The Linux Foundation에서 2026년 인증",
-      image: require("../assets/images/CKS.png"),
+      image: imageCKS,
       imageAlt: "CKS Logo",
       footerLink: [
         {
@@ -756,7 +792,7 @@ const achievementSection = {
     {
       title: "AWS Certified Developer - Associate",
       subtitle: "AWS에서 2025년 인증",
-      image: require("../assets/images/DVA.png"),
+      image: imageDVA,
       imageAlt: "DVA Logo",
       footerLink: [
         {
@@ -768,7 +804,7 @@ const achievementSection = {
     {
       title: "Certified Kubernetes Application Developer (CKAD)",
       subtitle: "The Linux Foundation에서 2025년 인증",
-      image: require("../assets/images/CKAD.png"),
+      image: imageCKAD,
       imageAlt: "CKAD Logo",
       footerLink: [
         {
@@ -780,7 +816,7 @@ const achievementSection = {
     {
       title: "Certified Kubernetes Administrator (CKA)",
       subtitle: "The Linux Foundation에서 2025년 인증",
-      image: require("../assets/images/CKA.png"),
+      image: imageCKA,
       imageAlt: "CKA Logo",
       footerLink: [
         {
@@ -792,7 +828,7 @@ const achievementSection = {
     {
       title: "AWS Certified Solutions Architect - Associate",
       subtitle: "AWS에서 2025년 인증",
-      image: require("../assets/images/aws_cert.png"),
+      image: imageAwsCert,
       imageAlt: "AWS Logo",
       footerLink: [
         {
@@ -804,7 +840,7 @@ const achievementSection = {
     {
       title: "SQLD (SQL 개발자)",
       subtitle: "한국데이터산업진흥원에서 2022년 발급",
-      image: require("../assets/images/sqld.png"),
+      image: imageSqld,
       imageAlt: "SQLD Certificate",
       footerLink: [
         {
@@ -816,7 +852,7 @@ const achievementSection = {
     {
       title: "현대 SPA (Speaking Proficiency Assessment) 46",
       subtitle: "HMG에서 2024년 발급",
-      image: require("../assets/images/HMC.png"),
+      image: imageHMC,
       imageAlt: "SQLD Certificate",
       footerLink: [
         {
@@ -828,7 +864,7 @@ const achievementSection = {
     {
       title: "정보처리기사",
       subtitle: "한국산업인력공단에서 2019년 발급",
-      image: require("../assets/images/kr_cert.png"),
+      image: imageKrCert,
       imageAlt: "정보처리기사 Certificate",
       footerLink: [
         {
@@ -840,7 +876,7 @@ const achievementSection = {
     {
       title: "OPIC - AL",
       subtitle: "ACTFL / YBM에서 2021년 발급",
-      image: require("../assets/images/opic.png"),
+      image: imageOpic,
       imageAlt: "OPIc Certificate",
       footerLink: [
         {
@@ -853,7 +889,7 @@ const achievementSection = {
       category: "Awards",
       title: "현대오토에버 기술대시보드 - 최우수상 수상",
       subtitle: "2025.06",
-      image: require("../assets/images/hyundaiLogo2.png"),
+      image: imageHyundaiLogo2,
       imageAlt: "OPIc Certificate",
       footerLink: [
         {
@@ -887,7 +923,7 @@ const talkSection = {
         "Flower Labs 공식 LinkedIn 피처링 — Endeavor 1.0 독립 코딩 벤치마크",
       subtitle:
         "3개 파일 복합 버그 수정 독립 평가(10/10 만점 · 속도 2위)가 Flower Labs 공식 LinkedIn 채널에 인용·피처링되고 리뷰 원문으로 연결되었습니다.",
-      image: require("../assets/images/flower-labs-featured.jpg"),
+      image: imageFlowerLabsFeatured,
       imageAlt: "Flower Labs 공식 LinkedIn 피처링 — 최병민",
       links: [
         {

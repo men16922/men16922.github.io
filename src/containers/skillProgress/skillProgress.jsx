@@ -1,7 +1,7 @@
 import React from "react";
 import "./Progress.scss";
 import {techStack} from "../../portfolio";
-import {Fade} from "react-reveal";
+import {Fade} from "../../components/reveal/Reveal";
 import Collapsible from "../../components/collapsible/Collapsible";
 
 export default function StackProgress() {

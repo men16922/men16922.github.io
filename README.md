@@ -84,8 +84,8 @@ cp env.example .env
 # For Windows
 copy env.example .env
 
-# Install dependencies
-npm install
+# Install locked dependencies (Node.js 24.15+ LTS)
+npm ci
 
 # Start a local dev server
 npm start

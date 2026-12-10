@@ -1,23 +1,19 @@
 # This file is the main docker file configurations
 
 # Official Node JS runtime as a parent image
-FROM node:20.0-alpine
+FROM node:24-alpine
 
 # Set the working directory to ./app
 WORKDIR /app
 
 # Install app dependencies
-# A wildcard is used to ensure both package.json AND package-lock.json are copied
-# where available (npm@5+)
-COPY package.json ./
+# Use both manifests so installation matches CI and the lockfile.
+COPY package.json package-lock.json ./
 
 RUN apk add --no-cache git
 
 # Install any needed packages
-RUN npm install
-
-# Audit fix npm packages
-RUN npm audit fix
+RUN npm ci
 
 # Bundle app source
 COPY . /app
@@ -26,4 +22,4 @@ COPY . /app
 EXPOSE 3000
 
 # Run app.js when the container launches
-CMD ["npm", "start"]
+CMD ["npm", "start", "--", "--host", "0.0.0.0"]

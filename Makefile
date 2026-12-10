@@ -4,7 +4,7 @@
 # is what makes unattended overnight runs safe to commit on.
 #
 # NOTE: `npm run build` / `npm start` run `node fetch.js` first, which hits the
-# GitHub + Medium APIs (ONLINE). Those are deliberately NOT part of the gate.
+# GitHub API (ONLINE). Those are deliberately NOT part of the gate.
 # `make smoke-local` compiles the production bundle directly, bypassing fetch.js,
 # so it stays offline.
 
@@ -12,15 +12,14 @@
 
 # Offline + deterministic commit gate: render-smoke test suite (jsdom, no network).
 check:
-	CI=true npx react-scripts test --watchAll=false
+	npm test
 
 # Alias kept for convention.
 test: check
 
 # Offline smoke: compile the production bundle WITHOUT the online fetch.js step.
-# CI is left unset so eslint warnings don't fail the smoke (the gate is `check`).
 smoke-local:
-	npx react-scripts build
+	npm run build:local
 
 # --- non-gating helpers (not run by the loop) ---
 format:

@@ -8,10 +8,10 @@ This file is a compressed context for session start (≤60 lines). For details, 
 
 ## Snapshot
 
-React 16 (Create React App) personal portfolio site based on the developerFolio template, deployed to
+React 18 (Vite) personal portfolio site based on the developerFolio template, deployed to
 GitHub Pages at https://men16922.github.io (`master` at `fb3defc`). Content lives in `src/portfolio.js`,
 `src/portfolioData/*` (EN/KO), and `src/content/articles.js` (`public/posts/*`). Published sections
-include the Articles page, `Awards & Recognition` (`Achievement.js`), and `talkSection.featured` (`Talks.js`).
+include the Articles page, `Awards & Recognition` (`Achievement.jsx`), and `talkSection.featured` (`Talks.jsx`).
 Baseline: `make check` (1/1) and `make smoke-local` green offline; Actions `Build and Deploy` green.
 
 ## Active Work
@@ -26,7 +26,7 @@ Authority: `docs/NEXT_PLAN.md`. No approved tasks yet — seed the backlog first
 
 ## Commands
 
-- Verification Gate: `make check`  <!-- CI=true react-scripts test, offline+deterministic -->
+- Verification Gate: `make check`  <!-- npm test, offline+deterministic -->
 - Offline smoke: `make smoke-local`  <!-- production build, bypasses online fetch.js -->
 
 ## Guardrails

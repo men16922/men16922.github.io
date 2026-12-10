@@ -1,6 +1,6 @@
 import React, {useState, createRef} from "react";
 import "./ExperienceCard.scss";
-import ColorThief from "colorthief";
+import {getColorSync} from "colorthief";
 import Collapsible from "../collapsible/Collapsible";
 
 export default function ExperienceCard({cardInfo, isDark}) {
@@ -8,8 +8,8 @@ export default function ExperienceCard({cardInfo, isDark}) {
   const imgRef = createRef();
 
   function getColorArrays() {
-    const colorThief = new ColorThief();
-    setColorArrays(colorThief.getColor(imgRef.current));
+    const color = getColorSync(imgRef.current, {colorSpace: "rgb"});
+    if (color) setColorArrays(color.array());
   }
 
   function rgb(values) {
