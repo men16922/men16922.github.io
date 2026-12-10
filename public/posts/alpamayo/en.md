@@ -1,6 +1,6 @@
 # Why Physical AI Cannot Be Completed by a Single Model Alone
 
-_What closed-loop 3D driving experiments with NVIDIA Alpamayo 2 Edge reveal about separating a reasoning brain from a safety controller, debugging my own coordinate bug, and the opportunity ahead for Hyundai and Korean manufacturing_
+_Running Alpamayo 2 Edge on M4 Max and tracing failures across model outputs and control code_
 
 AI that used to write prose and code inside a screen is now stepping out into the physical world on wheels and robotic arms. That shift—**Physical AI**—is also why Hyundai Motor Group and NVIDIA announced broad collaboration across GPU infrastructure and digital-twin factories. At the forefront sits NVIDIA's autonomous driving model `nvidia/Alpamayo2-Edge`, which inspects feeds from six surround cameras, explains its reasoning in English, and plots a 6.4-second future path. At first glance, it looks as if one giant model can take over eyes, brain, and steering wheel all at once.
 
@@ -18,7 +18,7 @@ This post documents porting `Alpamayo 2 Edge` to an Apple M4 Max workstation and
 
 | Stage | Core Question | What This Experiment Observed | Key Takeaway |
 | --- | --- | --- | --- |
-| **1. Problem Origin** | Why build driving AI that explains its reasoning? | Routine 99% highway driving is easy; rare 1% edge cases stall fixed rules | High-level scene reasoning helps handle unfamiliar disruptions |
+| **1. Problem Origin** | Why build driving AI that explains its reasoning? | Routine, familiar driving is straightforward; rare, difficult disruptions stall fixed rules | High-level scene reasoning helps handle unfamiliar disruptions |
 | **2. Solo Driving Paradox** | Why did the car crash even with the simulation clock paused? | `8.4s` collision in `raw`, `5 m` off-road exit, stop text vs. re-accelerating path | Verbal scene comprehension does not guarantee geometric or braking limits |
 | **3. Debugging & Solution** | How did we separate model errors from glue-code bugs? | `guard`/`lane` boundaries, curved-road `laneOffset` fix, barricade counterfactuals | Separate model and safety roles, and verify both layers independently |
 | **4. Industrial Outlook** | What does this mean for Hyundai and Korean industry? | Both 2028–2029 vehicle roadmaps and smart factories depend on control integration | Opens opportunities for manufacturers rich in floor data and control know-how |
@@ -35,11 +35,11 @@ This post documents porting `Alpamayo 2 Edge` to an Apple M4 Max workstation and
 
 ---
 
-## 1. Why Reasoning Driving AI Emerged: The 99% Routine and 1% Disruption
+## 1. Why Reasoning Driving AI Emerged: Familiar Driving and Rare Disruptions
 
-Roughly 99% of highway driving is straightforward: follow the lane and match speed to traffic ahead. What has stalled autonomy for years is the remaining 1%—workzone barrels blocking one lane or sudden merges around a shoulder wreck, where fixed if-else rules tend to freeze.
+Most familiar highway driving is straightforward: follow the lane and match speed to traffic ahead. What has stalled autonomy for years are rare, difficult disruptions—workzone barrels blocking one lane or sudden merges around a shoulder wreck, where fixed if-else rules tend to freeze.
 
-Reasoning-driven models target that 1%. An experienced driver spotting sudden cones does not jerk the wheel blindly; they form a mental summary first—"the lane ahead is blocked, move into the open left lane"—and then act. NVIDIA's `nvidia/Alpamayo2-Edge` mimics that pattern by reading six surround cameras, outputting a short English explanation, and plotting a `6.4`-second path.
+Reasoning-driven models target these rare disruptions. An experienced driver spotting sudden cones does not jerk the wheel blindly; they form a mental summary first—"the lane ahead is blocked, move into the open left lane"—and then act. NVIDIA's `nvidia/Alpamayo2-Edge` mimics that pattern by reading six surround cameras, outputting a short English explanation, and plotting a `6.4`-second path.
 
 NVIDIA's open-source [AlpaSim](https://github.com/NVlabs/alpasim) platform is built to evaluate driving policies in closed loop. Opening a recorded `6s` (`61`-frame) sample trace in our [AlpaSim Viewer](https://alpamayo-lab-454741001655.asia-northeast3.run.app/alpasim.html) shows `120°` wide and `30°` telephoto camera streams aligned tightly with OpenDRIVE lane coordinates.
 
@@ -53,13 +53,29 @@ Watching a recorded trace flow smoothly is one thing; wiring the model into a li
 
 Testing `nvidia/Alpamayo2-Edge` locally on Apple M4 Max against a `Three.js` 3D road exposed a gap between what the model wrote and where its trajectory pointed.
 
-![Queue stop comparison showing 13.31 m candidate trajectory versus 0.16 m controlled stop](./img/queue-stop-mismatch.png)
+![Queue stop comparison (sim_t 27.0s / replay 24.0s) showing 13.31 m candidate trajectory versus 0.16 m controlled stop](./img/queue-stop-mismatch.png)
 
-Look at the stop-and-go queue just before halting (`sim_t = 27.0s` / replay `24.0s`, Replan 13): ego speed is `1.4 km/h` and the lead car sits stationary (`0.0 km/h`) `6.28 m` ahead. Alpamayo generated text matching the scene—`"Decelerate to a stop as the lead vehicle ahead in our lane is stationary in our path."` Yet its `6.4s` blue candidate trajectory accelerated back up (`1.3 → 7.4 → 14.1 km/h`) across `13.31 m`, while the `stopHold` controller clamped target speed at `0 km/h`, traveling `0.16 m` to stop `6.11 m` clear.
+Look at the stop-and-go queue just before halting (`sim_t = 27.0s`). The lead car was stopped roughly `6 m` ahead, and the ego vehicle had nearly come to a standstill. Alpamayo generated text matching the scene—`"Decelerate to a stop as the lead vehicle ahead in our lane is stationary in our path."` Yet its `6.4s` candidate trajectory accelerated back up. The execution controller clamped this with `stopHold`, bringing the car to a halt safely short of the lead vehicle.
+
+| Metric | Measurement (Replan 13 · `sim_t 27.0s` / replay `24.0s`) |
+| --- | --- |
+| Vehicle state | Ego `1.4 km/h`, lead stationary (`0.0 km/h`) `6.28 m` ahead |
+| Model candidate path (`6.4s`) | Re-accelerates `1.3 → 7.4 → 14.1 km/h`, candidate travel `13.31 m` |
+| Actual controller (`stopHold`) | Clamps target to `0 km/h`, actual travel `0.16 m` (`6.11 m` final gap) |
 
 ### 2.1. 90 km/h Rear-End Collision—Even With the Clock Paused
 
-Before diagnosing braking failure, compute speed needs context. According to NVIDIA's developer blog, `Alpamayo 2 Edge` is a `2B`-class onboard model achieving **160–190 ms (0.16–0.19s)** latency on **DRIVE AGX Thor** using FP8 and TensorRT Edge-LLM optimization. Because our unquantized `float32` port on Apple M4 Max (`mps` + fallback) took **4–8 seconds** per pass, **we paused virtual road time during every inference pass** in batch experiments (`autonomy.py`)—advancing physics only `1.0s` (`2.0s` in queue) after each refreshed plan arrived. Even with zero simulation lag while thinking, collisions still occurred.
+Before diagnosing braking failure, compute speed needs context. According to NVIDIA's developer blog, `Alpamayo 2 Edge` is a `2B`-class onboard model achieving **160–190 ms (0.16–0.19s)** latency on **DRIVE AGX Thor** using FP8 and TensorRT Edge-LLM optimization. Our unquantized `float32` port on Apple M4 Max (`mps` + fallback) took **4–8 seconds** per pass.
+
+To exclude inference latency as a variable, batch experiments (`autonomy.py`) paused the simulator clock every `1.0s` of simulation time (`2.0s` in queue) while preserving the vehicle's exact position and speed, resuming simulation once the new trajectory arrived. Throughout this post, three execution modes are separated by purpose:
+
+| Execution Mode | Model Execution | Physics Clock During Inference | Role in This Post |
+| --- | --- | --- | --- |
+| **Local batch experiments** (`autonomy.py`) | Fresh inference every cycle | Paused (position & speed preserved) | Compare candidate paths and controller interventions |
+| **Local continuous driving** (`live.html`) | Async fresh inference (`HTTP 409` lock) | Advances continuously (`10 Hz`) | Connect async inference with continuous control |
+| **Public Cloud Run demo** | Matches & replays stored outputs (`147` entries) | Advances continuously | Inspect recorded model I/O and controller states |
+
+Even with **simulation time paused while waiting for the model**, collisions still occurred.
 
 ![90 km/h hard braking comparison between solo raw control and guard braking](./img/braking-hud-raw-vs-guard-loop.gif)
 
@@ -80,12 +96,7 @@ Across three random seeds (`43, 44, 45`), the same pattern repeated: every `raw`
 <details>
 <summary>🔬 Simulation Timing Modes, 22-Frame Input Spec, 3-Seed Metrics & Guard Code (Click to expand)</summary>
 
-**1. Execution Clocks & Apple M4 Max Porting Scope**
-
-| Mode | Physics Clock During Inference | Replan Cadence | What M4 Max Latency Affects |
-| --- | --- | --- | --- |
-| **Batch closed-loop** (`autonomy.py`) | Physics **pauses** during inference | Every `1.0s` sim time (`2.0s` in `queue`) | Latency neutralized to compare trajectories vs. controllers purely |
-| **Continuous loop** (`live.html`) | `0.1s` (`10 Hz`) ticks continuously | Local `HTTP 409` busy lock / Cloud 147-entry match | Tests asynchronous fallback control while waiting |
+**1. Apple M4 Max Porting Scope & Input Tensor Spec**
 
 - **M4 Max `float32` Port (`runs/highway-synthetic/mac.patch`)**: Updated `13` CUDA `torch.amp.autocast(device_type="cuda", enabled=False)` calls across `unicycle_accel_curvature.py`, `unicycle_accel_curvature_course.py`, and `utils.py`, with `PYTORCH_ENABLE_MPS_FALLBACK=1` (`~24.82s` initial load).
 - **22-Frame Input Tensor**: Each forward pass reads **22 frames across 6 cameras** (`cam1`/`cam6` × 5 frames at `-2.0, -1.0, -0.5, -0.1, 0.0s`; `cam0`/`cam2`/`cam3`/`cam5` × 3 frames at `-1.0, -0.1, 0.0s`) plus 20 past ego poses.
@@ -127,7 +138,7 @@ Still, blaming every glitch on the AI model hides deeper engineering bugs. **Onc
 
 ### 3.1. Debugging My Curved-Road Coordinate Bug (`laneOffset`)
 
-On early `60s` stop-and-go queue runs (`sim_t = 3.0–63.0s`, stopping around `25s` for `6.6–6.7s` before restarting at `32.2s`), entering curved highway segments caused the car to drop lead-following and drift out of lane—making it look as if Alpamayo failed on bends.
+On early `60s` stop-and-go queue runs (simulation time `sim_t = 3.0–63.0s`, stopping around `sim_t = 25s` for `6.6–6.7s` before restarting at `sim_t = 32.2s`), entering curved highway segments caused the car to drop lead-following and drift out of lane—making it look as if Alpamayo failed on bends.
 
 ![60-second queue follow replay paired with 6-camera inspector panel](./img/queue-6cam-inspector-loop.gif)
 
@@ -145,15 +156,15 @@ To isolate vision cleanly, we froze `cycle-05` (`sim_t = 8.0s`, Seed `43`, ident
 
 ![Front-camera pixel diff and 6.4s endpoint shift with vs. without workzone barricade](./img/counterfactual-barrier-trajectory.svg)
 
-With side and rear cameras unchanged (`0 px` diff), hiding the barrier produced a straight `(+85.70, +8.78 m)` endpoint, while rendering it surfaced `"the lane closure ahead"` and shifted the `6.4s` endpoint `1.30 m` left to `(+86.97, +7.48 m)`. For this scene, visual barrier cues measurably shifted model text and lateral trajectory direction—even though `closure-raw` alone still failed to complete the maneuver.
+With side and rear cameras unchanged (`0 px` diff), hiding the barrier produced a straight `(+85.70, +8.78 m)` endpoint, while rendering it surfaced `"the lane closure ahead"` and moved the `6.4s` endpoint to `(+86.97, +7.48 m)`. **In this scene, toggling the barricade changed both the model's explanation and its generated path, shifting the `6.4s` endpoint laterally by `1.30 m`** (though `closure-raw` alone still failed to complete the lane change).
 
 ### 3.3. Asynchronous Brain-Reflex Loop and the Cloud Lab
 
-In continuous mode (`live.html`), we paired cortex-like planning with spinal-cord reflexes: `10 Hz` physical control runs non-stop while overlapping inference calls are rejected via `HTTP 409`.
+In local continuous driving (`live.html` with asynchronous M4 Max inference), we paired cortex-like planning with spinal-cord reflexes: `10 Hz` physical control runs non-stop while overlapping inference calls are rejected via `HTTP 409`.
 
 ![40 km/h urban signal, pedestrian, and cyclist simulation loop](./img/city-signal-hud-loop.gif)
 
-This allowed a single continuous loop to handle `40 km/h` red lights, `1.1s` pedestrian stops, `14 km/h` cyclist slowdowns, and a highway crash bypass (`2.5s` stop → right-lane pass → `26.0s` return). Notably, one logged urban cyclist run reversed the cyclist's entry direction in raw English text while the guard still halted safely—reinforcing why physical constraints cannot rely solely on text reasoning.
+Measured in local continuous driving, the `40 km/h` urban scenario handled red lights, held a stop for about `1.1s` in front of a crossing pedestrian, and slowed to `14 km/h` for a cyclist. In the same local continuous mode, the highway shoulder crash scenario held a stop for about `2.5s`, bypassed via the right lane, and returned to the main lane at `sim_t = 26.0s`. Notably, one logged urban cyclist run reversed the cyclist's entry direction in raw English text while the guard still halted safely—reinforcing why physical constraints cannot rely solely on text reasoning.
 
 ![Live highway crash bypass merging around stopped wreck into right lane](./img/live-crash-bypass.png)
 
@@ -188,19 +199,19 @@ All `24` recorded runs (`302` cycles, `1,812` frames, `147` live matching entrie
 | 90 km/h braking: Raw vs. Guard | [`raw`](https://alpamayo-lab-454741001655.asia-northeast3.run.app/?example=raw&view=cinema) / [`guard`](https://alpamayo-lab-454741001655.asia-northeast3.run.app/?example=guard&view=cinema) | `8.4s` collision (`raw`) vs. `12.0s` clear (`guard`, `10.8 m` min gap, `30.9 km/h` end) |
 | Cut-in 3-condition comparison | [`example=cut-in-lane`](https://alpamayo-lab-454741001655.asia-northeast3.run.app/?example=cut-in-lane&view=above&review=1) | `raw` `5.07 m` exit vs. `guard` breach vs. `lane` lane-keeping |
 | Workzone barricade bypass | [`example=closure-assist`](https://alpamayo-lab-454741001655.asia-northeast3.run.app/?example=closure-assist) | Map-based `Bypass` steering paired with model speed (`1.65 m` clearance) |
-| 40 km/h urban signals & VRUs | [`example=city`](https://alpamayo-lab-454741001655.asia-northeast3.run.app/?example=city) | Red lights, `1.1s` pedestrian stop, and `14 km/h` cyclist slowdown |
+| 40 km/h urban signals & VRUs | [`example=city`](https://alpamayo-lab-454741001655.asia-northeast3.run.app/?example=city) | Red lights, `1.1s` pedestrian stop hold, and `14 km/h` cyclist slowdown |
 
 ---
 
 ## 4. What This Means for Hyundai, NVIDIA, and Korean Manufacturing
 
-The integration questions surfaced on this small virtual road mirror **Hyundai Motor Group and NVIDIA's Physical AI roadmap**. Their announced plan combines NVIDIA platform-based **Level 2+ (H1 2028) and Level 2++ (H2 2028)** deployments to build fleet data flywheels ahead of Hyundai's proprietary **`Atria AI` Level 2++ target in H2 2029**, backed by announced plans for a `50,000`-GPU Blackwell AI Factory, `Omniverse` digital-twin plants, and roughly `$3B` in domestic Physical AI ecosystem investments.
+The integration questions surfaced on this small virtual road connect to **Hyundai Motor Group and NVIDIA's Physical AI roadmap**. Their announced Dual-Track strategy pursues commercialization and in-house technology in parallel—targeting NVIDIA platform-based (`Hyperion`, etc.) **Level 2+ (H1 2028) and Level 2++ (H2 2028)** production alongside Hyundai's proprietary **`Atria AI` Level 2++ target in H2 2029**—backed by announced plans for a `50,000`-GPU Blackwell AI Factory, `Omniverse` digital-twin plants, and roughly `$3B` in domestic Physical AI ecosystem investments.
 
-Across every stage sits the exact architecture tested here: **"Reasoning Model + Physical Safety Controller + Virtual Proving Ground."** Even when onboard chips cut inference to `160–190 ms`, safe commercialization depends on deterministic lower-level boundaries and virtual fault isolation.
+The division of roles between model, controller, and verification explored in this experiment helps frame that broader industrial challenge. Even when onboard chips cut inference to `160–190 ms`, connecting probabilistic model proposals with lower-level physical boundaries and reproducible fault isolation remains a central engineering task.
 
-### 4.1. Extending Beyond Cars to Smart Factories and Robotics
+### 4.1. Similar Questions in Smart Factories and Robotics
 
-The same split carries directly into automotive plants—AMRs navigating around workers or robotic arms handling misaligned bins rely on reasoning AI for the `1%` anomalies, while relying on `0.01–0.1s` torque clamps and safety PLCs for collision protection.
+Similar questions arise for factory AMRs and assembly robotic arms when connecting model outputs, physical actuation, and safety constraints—pairing reasoning models for rare irregular situations with `0.01–0.1s` torque limits and safety PLCs for collision protection.
 
 | Component | Role in Autonomous Driving Lab | Role in Smart Factories & Robotics | Industrial Impact |
 | --- | --- | --- | --- |
@@ -212,7 +223,11 @@ This opens tangible room for Korean manufacturing and mobility teams—who alrea
 
 ### 4.2. The One Standard That Stays
 
-"If a model gets the English explanation right, can it take the wheel alone?" Our experiments say not yet. Reliable Physical AI begins when reasoning capability, sub-second safety limits, and virtual simulation loops capable of catching both model gaps and our own code bugs (`laneOffset`) work together.
+"If a model explains a scene in words, can its path be executed as-is?"
+
+In this experiment, we had to inspect the model's explanation, its generated path, and the actual controlled outcome separately. Some failures were reduced by adding protective control layers, while others were resolved by fixing my own coordinate-handling code (`laneOffset`). Within these synthetic scenarios, separating roles and verifying each layer reduced collisions and lane departures.
+
+Connecting Physical AI to a working system required more than model capability—it required interpreting inputs and outputs, verifying controller behavior, and maintaining a testbed where failures can be reproduced. The opportunity to leverage factory floor data and control experience sits right at that integration boundary.
 
 <details>
 <summary>🛠️ Verification & Cloud Bundle Reproduction Commands (Click to expand)</summary>
