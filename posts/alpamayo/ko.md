@@ -12,7 +12,7 @@ _Alpamayo 2 Edge를 M4 Max에서 실행하고, 모델 출력과 제어 코드의
 
 이 글은 `Alpamayo 2 Edge`를 Apple M4 Max에 이식해 3D 가상 도로에 연결하고, 실패 원인을 모델과 제어 코드로 나누어 추적한 기록입니다. 실험에 사용한 주행 기록은 [클라우드 실험장](https://alpamayo-lab-454741001655.asia-northeast3.run.app/)에서 직접 돌려볼 수 있습니다. 공개 데모는 클라우드 서버에서 모델을 실시간으로 실행하지 않고, 로컬 M4 Max에서 미리 계산해 둔 입출력 기록 147건을 현재 주행 상태에 맞춰 매칭·재생합니다.
 
-![주행 시뮬레이션과 알파마요 모델 입출력 기록이 함께 재생되는 클라우드 실험장 화면](https://men16922.github.io/posts/alpamayo/img/hero-live-monitoring-loop.gif)
+![주행 시뮬레이션과 알파마요 모델 입출력 기록이 함께 재생되는 클라우드 실험장 화면](./img/hero-live-monitoring-loop.gif)
 
 > **클라우드 실험장 안내**: [기록 매칭 주행 모드](https://alpamayo-lab-454741001655.asia-northeast3.run.app/live.html)를 열면 왼쪽 3D 주행 화면과 함께 오른쪽 카드에서 현재 시뮬레이션 카메라, 매칭된 저장 모델 입력, 당시 로컬 추론 시간, 예상 행동, 제어기 상태를 나란히 확인할 수 있습니다.
 
@@ -45,7 +45,7 @@ _Alpamayo 2 Edge를 M4 Max에서 실행하고, 모델 출력과 제어 코드의
 
 NVIDIA의 오픈소스 시뮬레이션 플랫폼 [AlpaSim](https://github.com/NVlabs/alpasim)은 이런 주행 정책을 폐루프로 평가하는 도구입니다. 저장된 6초(61프레임) 샘플 기록을 여는 [AlpaSim 뷰어](https://alpamayo-lab-454741001655.asia-northeast3.run.app/alpasim.html)를 보면 광각 120°와 망원 30° 카메라 영상이 도로 지도 좌표 위에 정교하게 겹쳐 재생됩니다.
 
-![알파심 샘플 주행 기록의 도로 좌표와 카메라 동기화 뷰어 화면](https://men16922.github.io/posts/alpamayo/img/alpasim-opendrive.png)
+![알파심 샘플 주행 기록의 도로 좌표와 카메라 동기화 뷰어 화면](./img/alpasim-opendrive.png)
 
 하지만 기록된 샘플을 재생해 보는 것과 실제 제어 루프에 물려 달리는 것은 전혀 다릅니다. **모델이 내놓은 경로대로 차가 실제로 움직이고, 바뀐 도로 장면을 다음 주기에 다시 입력받았을 때 어떤 결과가 나오는지가 진짜 시험입니다.**
 
@@ -55,7 +55,7 @@ NVIDIA의 오픈소스 시뮬레이션 플랫폼 [AlpaSim](https://github.com/NV
 
 Apple M4 Max에 `Alpamayo 2 Edge`를 이식해 `Three.js` 3D 가상 도로와 폐루프로 연결하자마자 예상과 다른 장면이 나왔습니다. 모델이 적어 낸 상황 설명과 함께 출력한 후보 경로가 서로 맞지 않았습니다.
 
-![시뮬레이션 정차 구간(sim_t 27.0초 · 재생 24.0초)에서 모델 후보 궤적(13.31 m)과 실제 제어 정지(0.16 m) 비교](https://men16922.github.io/posts/alpamayo/img/queue-stop-mismatch.png)
+![시뮬레이션 정차 구간(sim_t 27.0초 · 재생 24.0초)에서 모델 후보 궤적(13.31 m)과 실제 제어 정지(0.16 m) 비교](./img/queue-stop-mismatch.png)
 
 60초 정체 주행에서 차가 멈추기 직전(`sim_t = 27.0초`)의 장면입니다. 앞차는 약 6 m 앞에서 멈춰 있었고, 자차도 거의 정지한 상태였습니다. 모델은 `"Decelerate to a stop as the lead vehicle ahead in our lane is stationary in our path."`(앞차가 같은 차로에 멈춰 있으므로 감속해 정차한다)라고 상황에 맞는 설명을 출력했습니다. 그런데 함께 생성한 6.4초 후보 경로는 오히려 다시 가속하는 형태였습니다. 하부 제어기가 정지 유지 기능(`stopHold`)으로 가속을 막아 앞차와 간격을 두고 차를 세웠습니다.
 
@@ -79,7 +79,7 @@ Apple M4 Max에 `Alpamayo 2 Edge`를 이식해 `Three.js` 3D 가상 도로와 �
 
 그런데 **시뮬레이션 시간을 멈추고 추론이 끝날 때까지 기다렸는데도** 차는 앞차와 부딪혔습니다.
 
-![시속 90 km 급제동에서 단독 주행(raw)과 제동 보호(guard) 비교](https://men16922.github.io/posts/alpamayo/img/braking-hud-raw-vs-guard-loop.gif)
+![시속 90 km 급제동에서 단독 주행(raw)과 제동 보호(guard) 비교](./img/braking-hud-raw-vs-guard-loop.gif)
 
 90 km/h로 달리던 앞차가 `sim_t = 4.0초`부터 4.6 m/s²로 급감속하는 실험입니다. 왼쪽 [단독 주행(`raw`)](https://alpamayo-lab-454741001655.asia-northeast3.run.app/?example=raw&view=cinema)은 앞차가 56.9 km/h까지 줄어든 6.0초(간격 32.45 m)에도 `<NOMINAL>`(약 91 km/h 순항)을 유지했습니다. 8.0초(자차 81.7 km/h, 앞차 27.1 km/h, 간격 5.34 m)에야 `"Decelerate to a stop..."` 문장을 냈지만, 후보 경로의 감속 폭이 80.9 → 43.5 km/h에 그쳐 0.4초 뒤인 8.4초에 77.9 km/h로 충돌했습니다. 반면 오른쪽 [제동 보호(`guard`)](https://alpamayo-lab-454741001655.asia-northeast3.run.app/?example=guard&view=cinema)는 5.2초부터 총 3.3초(33스텝) 동안 브레이크가 개입해 12.0초까지 충돌 없이 주행을 마쳤습니다(최소 간격 10.8 m, 종료 속도 30.9 km/h).
 
@@ -87,11 +87,11 @@ Apple M4 Max에 `Alpamayo 2 Edge`를 이식해 `Three.js` 3D 가상 도로와 �
 
 이번에는 속도가 아니라 조향 쪽에서 문제가 드러났습니다. 60 km/h로 달리는 자차 앞으로 옆 차로의 은색 세단이 43.2 km/h로 비스듬히 끼어드는 장면입니다. 앞차 추돌만 막아 주면 차선은 모델이 지킬 것 같았지만 결과는 달랐습니다.
 
-![시속 60 km 끼어들기에서 raw·guard·lane 3조건 부감 비교](https://men16922.github.io/posts/alpamayo/img/cut-in-hud-comparison-loop.gif)
+![시속 60 km 끼어들기에서 raw·guard·lane 3조건 부감 비교](./img/cut-in-hud-comparison-loop.gif)
 
 `raw` 조건에서는 11.1초 만에 도로 밖 잔디로 5.07 m 이탈했습니다. 조향 개입 없이 제동만 보조한 `guard` 조건에서도 충돌은 피했지만 12.0초 시점에 차가 차선 밖 3.21 m까지 밀려났습니다. 결국 [3조건 비교 화면](https://alpamayo-lab-454741001655.asia-northeast3.run.app/?example=cut-in-lane&view=above&review=1)의 가장 오른쪽 `lane` 조건처럼 목표 경로의 좌우 폭을 차선 중심 기준 ±0.45 m 안으로 제한하고 나서야 차선 안쪽 주행이 유지됐습니다. 참고로 이번 비교에 쓴 보호 제어기(`guard`, `lane`)는 센서 추정 오차 없이 시뮬레이터가 제공하는 정확한 앞차 위치·속도와 도로 중심선을 직접 읽어 동작합니다.
 
-![끼어들기 3개 시드별 3조건 최대 차선 이탈 및 세단 최소 간격 비교](https://men16922.github.io/posts/alpamayo/img/cutin-3seed-ablation.svg)
+![끼어들기 3개 시드별 3조건 최대 차선 이탈 및 세단 최소 간격 비교](./img/cutin-3seed-ablation.svg)
 
 세 개의 다른 난수 시드(`43, 44, 45`)로 반복해도 같은 패턴이 나왔습니다. `raw`는 모두 10.8~11.1초에 도로 밖으로 벗어났고, `guard`는 모두 1.34~3.21 m 차선을 넘었습니다. `lane`에서만 세 시드 모두 충돌과 차선 이탈 없이 12.0초를 마쳤으며(세단 최소 간격 12.46~13.75 m), ±0.45 m가 목표 경로 제한치인 만큼 실제 차체 최대 편차는 0.45~0.47 m 범위로 측정됐습니다.
 
@@ -142,21 +142,21 @@ control_path[:, 1] = centers + np.clip(path[:, 1] - centers,
 
 60초 정체 추종(`sim_t = 3.0~63.0초`; 25초 무렵 정지해 6.6~6.7초 대기 후 32.2초에 재출발)을 처음 돌렸을 때, 곡선 구간에 들어서자 차가 앞차 추종을 놓치고 차선 밖으로 밀려났습니다. 겉으로만 보면 모델이 곡선 도로를 따라가지 못한 것처럼 보였습니다.
 
-![60초 정체 도로 주행과 6대 카메라 입력 기록을 함께 재생하는 화면](https://men16922.github.io/posts/alpamayo/img/queue-6cam-inspector-loop.gif)
+![60초 정체 도로 주행과 6대 카메라 입력 기록을 함께 재생하는 화면](./img/queue-6cam-inspector-loop.gif)
 
 코드를 추적해 보니 원인은 모델이 아니라 제 제어 코드에 있었습니다. 같은 차로에 앞차가 있는지 판별할 때 도로 중심선 기준이 아니라 월드 횡좌표(`abs(lead["actors"][0]["right"] - p["right"])`)를 비교하고 있었습니다. 직선 도로에서는 문제가 없지만 오른쪽으로 휘는 곡선에서는 같은 차로의 두 차도 월드 좌표가 벌어지기 때문에 앞차를 놓친 것입니다. 판별 기준을 도로 중심선 대비 편차(`laneOffset`)로 고치자 [60초 정체 주행](https://alpamayo-lab-454741001655.asia-northeast3.run.app/?example=queue&view=cinema) 세 시드(`43, 44, 45`) 모두 519.8~519.9 m(0.1초 간격 601개 자세 샘플)를 충돌 없이 완주했고, 최대 차선 편차도 0.46 m 이내로 들어왔습니다.
 
-![재계획 순간 알파마요에 입력되는 6개 카메라 프레임과 예상 행동 모니터링 카드](https://men16922.github.io/posts/alpamayo/img/model-6cam-inspector.png)
+![재계획 순간 알파마요에 입력되는 6개 카메라 프레임과 예상 행동 모니터링 카드](./img/model-6cam-inspector.png)
 
 ### 3.2. 공사장 우회와 바리케이드 반사실 검증
 
 그렇다면 모델이 실제로 화면 속 장애물에 반응하기는 하는 걸까요. 45 km/h로 달리다 82.5 m 앞에 폭 2.4 m 공사장 바리케이드를 만나는 시나리오를 돌렸습니다. `closure-raw`는 9.3초 만에 5.06 m 도로 이탈로 끝났고, [공사장 우회(`closure-assist`)](https://alpamayo-lab-454741001655.asia-northeast3.run.app/?example=closure-assist)는 옆으로 1.65 m 여유를 두고 왼쪽 차로로 통과했습니다. **다만 `closure-assist`는 조향 목표를 모델이 아니라 지도 기반 왼쪽 차로 `Bypass`(-3.8 m 스플라인) 경로에서 직접 가져오고, 모델 출력은 속도에만 씁니다.** 따라서 통과 화면만으로는 모델이 바리케이드를 보고 반응했는지 확인할 수 없었습니다.
 
-![공사장 바리케이드를 보고 왼쪽 차선으로 피해 통과하는 화면](https://men16922.github.io/posts/alpamayo/img/closure-rationale-hud-loop.gif)
+![공사장 바리케이드를 보고 왼쪽 차선으로 피해 통과하는 화면](./img/closure-rationale-hud-loop.gif)
 
 이를 확인하려고 `cycle-05`(`sim_t = 8.0초`, Seed 43)의 속도, 20스텝 이동 이력(`baselineMaxDifference = 0.0`), `"Go straight"` 지시까지 모두 고정한 채 **카메라 이미지 속 바리케이드 픽셀만 넣고 빼는 반사실 실험**을 진행했습니다.
 
-![바리케이드 유무에 따른 전방 카메라 픽셀 변화와 6.4초 후보 궤적 비교](https://men16922.github.io/posts/alpamayo/img/counterfactual-barrier-trajectory.svg)
+![바리케이드 유무에 따른 전방 카메라 픽셀 변화와 6.4초 후보 궤적 비교](./img/counterfactual-barrier-trajectory.svg)
 
 측·후방 픽셀 변화가 0 px이고 전방 카메라 3대만 달라진 상태에서, 바리케이드를 지우자 `(+85.70, +8.78 m)` 직진 경로가 나왔습니다. 반대로 바리케이드를 넣자 설명 문장에 `"the lane closure ahead"`가 나타나고 6.4초 끝점이 `(+86.97, +7.48 m)`로 바뀌었습니다. **이 장면에서는 바리케이드 유무에 따라 모델의 설명과 생성 경로가 달라졌고, 6.4초 뒤 경로 끝점의 횡방향 좌표가 1.30 m 변했습니다**(단, `closure-raw`는 이 변화만으로 차로 변경을 끝내지 못했습니다).
 
@@ -164,11 +164,11 @@ control_path[:, 1] = centers + np.clip(path[:, 1] - centers,
 
 로컬 연속 주행(`live.html` + M4 Max 비동기 추론)에서는 제어와 추론의 주기를 분리했습니다. 하부 제어기는 0.1초(10 Hz)마다 멈추지 않고 앞차 간격과 차선을 지킵니다. 뒤쪽 추론 서버는 한 번에 요청 하나만 처리하고(`HTTP 409` 잠금), 새 경로가 도착하는 대로 비동기로 반영합니다.
 
-![시속 40 km 도심 신호등과 보행자·자전거 혼합 상황 주행 화면](https://men16922.github.io/posts/alpamayo/img/city-signal-hud-loop.gif)
+![시속 40 km 도심 신호등과 보행자·자전거 혼합 상황 주행 화면](./img/city-signal-hud-loop.gif)
 
 로컬 연속 주행 모드에서 확인한 결과, 40 km/h 도심 시나리오에서는 적색 신호에 맞춰 멈추고 보행자 앞에서 약 1.1초 동안 정지한 뒤, 자전거 앞에서는 14 km/h까지 감속해 통과했습니다. 같은 모드의 고속도로 갓길 사고 장면에서는 약 2.5초 동안 정지한 뒤 오른쪽 차로로 우회해 `sim_t = 26.0초` 시점에 본선으로 복귀했습니다. 참고로 도심 자전거 사례 1건에서는 모델의 영문 설명이 자전거 진입 방향을 거꾸로 적었지만, 하부 충돌 보호 제어가 감속 정지로 충돌을 막았습니다.
 
-![고속도로 정차 사고 차량을 오른쪽 차선으로 비켜 지나가는 실시간 주행 화면](https://men16922.github.io/posts/alpamayo/img/live-crash-bypass.png)
+![고속도로 정차 사고 차량을 오른쪽 차선으로 비켜 지나가는 실시간 주행 화면](./img/live-crash-bypass.png)
 
 <details>
 <summary>laneOffset·Bypass 코드, 바리케이드 픽셀 변화량 및 비동기 흐름도 (클릭해서 펼치기)</summary>
@@ -188,7 +188,7 @@ if not inference_lock.acquire(blocking=False):
 - **바리케이드 픽셀 차이(`cycle-05`)**: 전방 `cam6` 4,132 px, `cam0` 926 px, `cam1` 296 px / 측·후방 0 px (`runs/autonomy/20261126-202645-18192b/paired-input/cycle-05/comparison.json`)
 - **도심 자전거 영문 오기 기록**: `docs/NEXT_PLAN.md`
 
-![0.1초 안전 제어기와 비동기 모델 추론의 작동 흐름](https://men16922.github.io/posts/alpamayo/img/async-control-loop-ko.svg)
+![0.1초 안전 제어기와 비동기 모델 추론의 작동 흐름](./img/async-control-loop-ko.svg)
 
 </details>
 
