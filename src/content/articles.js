@@ -107,7 +107,7 @@ export const articles = [
     platform: "portfolio",
     lang: "en",
     slug: "alpamayo",
-    title: "Why Physical AI Cannot Be Completed by a Single Model Alone",
+    title: "The AI Said Stop. Its Path Accelerated.",
     excerpt:
       "Running NVIDIA Alpamayo 2 Edge on M4 Max and tracing failures across model outputs and control code.",
     category: "Physical AI · Autonomous Driving",
@@ -120,7 +120,7 @@ export const articles = [
     platform: "portfolio",
     lang: "ko",
     slug: "alpamayo",
-    title: "피지컬 AI는 왜 모델 하나만으로 완성되지 않는가",
+    title: "자율주행 AI는 왜 제때 멈추지 못했을까?",
     excerpt:
       "Alpamayo 2 Edge를 M4 Max에서 실행하고, 모델 출력과 제어 코드의 실패를 추적한 기록.",
     category: "Physical AI · 자율주행",
