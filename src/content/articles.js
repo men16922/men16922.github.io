@@ -120,9 +120,9 @@ export const articles = [
     platform: "portfolio",
     lang: "ko",
     slug: "msp-ops-desk",
-    title: "AI Agent 시대, AWS MSP는 무엇을 판매해야 하는가?",
+    title: "AI 시대, AWS MSP의 경쟁력은 어디에서 오는가?",
     excerpt:
-      "Amazon Bedrock AgentCore로 멀티테넌트 운영 거버넌스 플랫폼을 설계·검증하고, 실계정 실패 사례와 Hybrid Architecture 원칙을 정리한 기록.",
+      "Amazon Bedrock AgentCore로 멀티테넌트 클라우드 운영 플랫폼을 직접 설계·검증하고, 실계정 실패 사례와 Hybrid Architecture 원칙을 정리한 기록.",
     category: "AWS · Agentic AI · MSP 아키텍처",
     readTime: "11분",
     date: "2026-12-15",
