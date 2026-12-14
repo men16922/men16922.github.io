@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" width="920" height="220" role="img" aria-label="작성자 제안 개념 모델: AI Agent 시대 MSP 사업 모델의 4단계 진화">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+  </defs>
+  <rect width="920" height="220" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="24" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">작성자 제안 개념 모델: AI Agent 시대 MSP 사업 모델의 4단계 진화</text>
+  <rect x="24" y="60" width="200" height="136" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+  <text x="124" y="94" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#334155">1. Traditional MSP</text>
+  <text x="124" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">인력 중심 운영 대행</text>
+  <text x="124" y="144" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.8" fill="#475569">콘솔 조작 · 시간 과금</text>
+  <text x="124" y="168" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" fill="#64748b">고객 증가 = 인력 선형 증가</text>
+  <line x1="226" y1="128" x2="246" y2="128" stroke="#64748b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="248" y="60" width="200" height="136" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="348" y="94" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#1e40af">2. AI-Assisted MSP</text>
+  <text x="348" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">AI 기반 운영자 보조</text>
+  <text x="348" y="144" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.8" fill="#475569">로그 요약 · 장애 초안</text>
+  <text x="348" y="168" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" fill="#64748b">승인 · 감사 · 격리는 수동</text>
+  <line x1="450" y1="128" x2="470" y2="128" stroke="#64748b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="472" y="60" width="200" height="136" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2" />
+  <rect x="482" y="48" width="180" height="22" rx="11" fill="#ea580c" />
+  <text x="572" y="63" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">이번 프로토타입 구현 범위</text>
+  <text x="572" y="94" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#9a3412">3. Governed Agentic MSP</text>
+  <text x="572" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">AI 계획 + 정책·IaC·검증</text>
+  <text x="572" y="144" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.8" fill="#475569">카탈로그 · FinOps · OCC 409</text>
+  <text x="572" y="168" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" fill="#64748b">플랫폼 기반 멀티테넌트 확장</text>
+  <line x1="674" y1="128" x2="694" y2="128" stroke="#64748b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="696" y="60" width="200" height="136" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+  <rect x="706" y="48" width="180" height="22" rx="11" fill="#059669" />
+  <text x="796" y="63" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">향후 사업 확장 방향</text>
+  <text x="796" y="94" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#065f46">4. Outcome-Based MSP</text>
+  <text x="796" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">운영 보증 · 성과 기반</text>
+  <text x="796" y="144" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.8" fill="#475569">지속 컴플라이언스 · CUR 연동</text>
+  <text x="796" y="168" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" fill="#64748b">계약·SLA 기반 비즈니스 가치</text>
+</svg>

@@ -106,6 +106,32 @@ export const articles = [
   {
     platform: "portfolio",
     lang: "en",
+    slug: "msp-ops-desk",
+    title: "In the Age of AI Agents, What Should an AWS MSP Sell?",
+    excerpt:
+      "Designing and verifying a governed multi-tenant AWS operations platform with Amazon Bedrock AgentCore, OCC 409 approvals, and live-account failure analysis.",
+    category: "AWS · Agentic AI · MSP Architecture",
+    readTime: "12 min read",
+    date: "2026-12-15",
+    url: "/articles/msp-ops-desk",
+    source: "/posts/msp-ops-desk/en.md"
+  },
+  {
+    platform: "portfolio",
+    lang: "ko",
+    slug: "msp-ops-desk",
+    title: "AI Agent 시대, AWS MSP는 무엇을 판매해야 하는가?",
+    excerpt:
+      "Amazon Bedrock AgentCore로 멀티테넌트 운영 거버넌스 플랫폼을 설계·검증하고, 실계정 실패 사례와 Hybrid Architecture 원칙을 정리한 기록.",
+    category: "AWS · Agentic AI · MSP 아키텍처",
+    readTime: "11분",
+    date: "2026-12-15",
+    url: "/kr/articles/msp-ops-desk",
+    source: "/posts/msp-ops-desk/ko.md"
+  },
+  {
+    platform: "portfolio",
+    lang: "en",
     slug: "alpamayo",
     title: "The AI Said Stop. Its Path Accelerated.",
     excerpt:
