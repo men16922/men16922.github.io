@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-label="AI investigates · You approve · AWS proves — 비결정적 AI와 결정적 실행의 4계층 경계">
+  <defs>
+    <marker id="m-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#7c3aed"/></marker>
+    <marker id="m-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker>
+    <marker id="m-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#ea580c"/></marker>
+    <marker id="m-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/></marker>
+    <marker id="m-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#059669"/></marker>
+  </defs>
+  <rect width="900" height="380" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="24" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">AI investigates · You approve · AWS proves — 비결정적 AI와 결정적 실행의 4계층 경계</text>
+  <rect x="30" y="46" width="180" height="50" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6" />
+  <text x="120" y="68" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">AI Plane</text>
+  <text x="120" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.2" fill="#475569">Nova · AgentCore · Guardrails</text>
+  <line x1="120" y1="96" x2="120" y2="360" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4" />
+  <rect x="250" y="46" width="180" height="50" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6" />
+  <text x="340" y="68" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Governance Plane</text>
+  <text x="340" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.2" fill="#475569">SSO · IAM · OCC 409</text>
+  <line x1="340" y1="96" x2="340" y2="360" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4" />
+  <rect x="470" y="46" width="180" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+  <text x="560" y="68" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Execution Plane</text>
+  <text x="560" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.2" fill="#475569">Step Functions · Work</text>
+  <line x1="560" y1="96" x2="560" y2="360" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4" />
+  <rect x="690" y="46" width="180" height="50" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+  <text x="780" y="68" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Customer Account</text>
+  <text x="780" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.2" fill="#475569">CFN Execute / Read 분리</text>
+  <line x1="780" y1="96" x2="780" y2="360" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4" />
+  <line x1="120" y1="138" x2="340" y2="138" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#m-p)" />
+  <rect x="44" y="114" width="812" height="19" rx="4" fill="#f8fafc" fill-opacity="0.92" />
+  <text x="450" y="128" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">1. 티켓 접수 · Guardrails 선차단 후 계획·비용 초안 생성 (읽기/계획 전용)</text>
+  <line x1="340" y1="190" x2="120" y2="190" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#m-r)" />
+  <rect x="44" y="166" width="812" height="19" rx="4" fill="#f8fafc" fill-opacity="0.92" />
+  <text x="450" y="180" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.2" font-weight="600" fill="#dc2626">2. 채팅 '승인하고 실행해' 입력 → confirm_required 반환 (실행 차단, review 유지)</text>
+  <line x1="340" y1="242" x2="560" y2="242" stroke="#ea580c" stroke-width="2.2" marker-end="url(#m-o)" />
+  <rect x="44" y="218" width="812" height="19" rx="4" fill="#f8fafc" fill-opacity="0.92" />
+  <text x="450" y="232" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">3. 검토자 리비전 확인 모달 승인 → DynamoDB OCC 검사 (불일치 시 HTTP 409)</text>
+  <line x1="560" y1="294" x2="780" y2="294" stroke="#2563eb" stroke-width="2.2" marker-end="url(#m-b)" />
+  <rect x="44" y="270" width="812" height="19" rx="4" fill="#f8fafc" fill-opacity="0.92" />
+  <text x="450" y="284" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">4. 실행 시점 정책·대상 불변성 재검증 + 멱등 토큰으로 CloudFormation 1회 적용</text>
+  <line x1="780" y1="344" x2="340" y2="344" stroke="#059669" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#m-g)" />
+  <rect x="44" y="320" width="812" height="19" rx="4" fill="#f8fafc" fill-opacity="0.92" />
+  <text x="450" y="334" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">5. 별도 Read Role 세션이 AWS 실상태 검증(200/401) 및 만료 후 리소스 부재 확인</text>
+</svg>
