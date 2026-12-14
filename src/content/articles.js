@@ -107,9 +107,9 @@ export const articles = [
     platform: "portfolio",
     lang: "en",
     slug: "msp-ops-desk",
-    title: "In the Age of AI Agents, What Should an AWS MSP Sell?",
+    title: "Beyond Automation: The Future of AWS MSPs in the Age of AI Agents",
     excerpt:
-      "Designing and verifying a governed multi-tenant AWS operations platform with Amazon Bedrock AgentCore, OCC 409 approvals, and live-account failure analysis.",
+      "Building and validating a governed multi-tenant cloud operations platform with Amazon Bedrock AgentCore, OCC 409 approvals, six live-account lessons, and Hybrid Architecture.",
     category: "AWS · Agentic AI · MSP Architecture",
     readTime: "12 min read",
     date: "2026-12-15",
